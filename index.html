@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weihnachts-Preview</title>
-<meta name="claude:search" content="Weihnachts-Preview: ein kleines Browserspiel im verschneiten Schlosshof. Eine Ritterin auf weißem Pferd kämpft mit dem Schwert gegen einen Riesen-Weihnachtsmann, die Prinzessin hilft, indem sie Vasen, Teller und kleine Skulpturen wirft. Gezeichneter, verspielter Stil, eine Runde dauert unter einer Minute.">
+<meta name="claude:search" content="Weihnachts-Preview: ein kleines Browserspiel im verschneiten Schlosshof. Eine Ritter auf weißem Pferd kämpft mit dem Schwert gegen einen Riesen-Weihnachtsmann, die Prinzessin hilft, indem sie Vasen, Teller und kleine Skulpturen wirft. Gezeichneter, verspielter Stil, eine Runde dauert unter einer Minute.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -348,7 +348,7 @@ const S6 = (() => {
         geschenke.push({el, f: 0, dauer: 1.6});
         blasen.w = {text: "Ho ho ho!", rest: 1.2};
       }
-      // Ritterin Carina
+      // Ritter Carina
       const r = ritter;
       if (r.phase === "warten") { r.t -= dt; r.lauf = 0; if (r.t <= 0) { r.phase = "angriff"; if (Math.random() < 0.6) blasen.r = {text: zufall(WEIHNACHT_CARINA), rest: 1.5}; } }
       else if (r.phase === "angriff") { r.x += 480 * dt; r.lauf += dt * 16; if (r.x >= RX_ANGRIFF) { r.x = RX_ANGRIFF; r.phase = "schlag"; r.t = 0; r.getroffen = false; } }
@@ -400,7 +400,7 @@ const S6 = (() => {
         modus = "ende";
         if (hp <= 0) {
           $("wEndtitel").textContent = "Das Schloss ist gerettet!";
-          $("wEndtext").textContent = "Ritterin Carina und die Prinzessin haben den Riesen-Weihnachtsmann besiegt, in " + Math.round(zeit) + " Sekunden. Übrige Keramik: " + keramik + ".";
+          $("wEndtext").textContent = "Ritter Carina und die Prinzessin haben den Riesen-Weihnachtsmann besiegt, in " + Math.round(zeit) + " Sekunden. Übrige Keramik: " + keramik + ".";
                   } else {
           $("wEndtitel").textContent = "Er ist entwischt!";
           $("wEndtext").textContent = "Der Riesen-Weihnachtsmann ist mit seinem Schlitten davongeflogen. Nächstes Jahr dann.";
