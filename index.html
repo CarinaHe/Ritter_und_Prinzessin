@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachts-Preview</title>
+<meta name="claude:search" content="Weihnachts-Preview: ein kleines Browserspiel im verschneiten Schlosshof. Eine Ritterin auf weißem Pferd kämpft mit dem Schwert gegen einen Riesen-Weihnachtsmann, die Prinzessin hilft, indem sie Vasen, Teller und kleine Skulpturen wirft. Gezeichneter, verspielter Stil, eine Runde dauert unter einer Minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd54a,#1f1735);--ink:light-dark(#22183a,#fff1c2);--karte:light-dark(#fffdf5,#2e2450);--akzent:light-dark(#e8385f,#ff7a96);--leise:light-dark(#5a4a2a,#c9bfa0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,12px)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
+.knopf{background:#22183a;color:#ffd54a;border:0;border-radius:999px;padding:10px 26px;font-weight:800}
+[data-v]{display:none}[data-v].an{display:block}
+@media (min-width:900px) and (pointer:fine){
+  .band{padding-top:14px;padding-bottom:14px}
+  .kopf h1{font-size:44px}
+  [data-v=s1] .szene,[data-v=s4] .szene,[data-v=s5] .szene,[data-v=s6] .szene,[data-v=s1] .zielknoepfe,[data-v=s5] .zielknoepfe,[data-v] .anzeige{max-width:min(1200px,calc((100vh - 285px) * 2.3))}
+  .hilfe{display:none}
+  .kspalte .szene svg{max-height:calc(100vh - 470px);min-height:200px}
+  .rezeptkarte{padding:18px 22px}.rezeptkarte .zliste{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-bottom:10px}.rezeptkarte .zliste svg{width:28px;height:28px}.rezeptkarte .zliste li{gap:6px;font-size:15px}.rezeptkarte .zliste .st{font-size:11px;padding:0 6px}.rezeptkarte .unter{margin-bottom:8px}.rezeptkarte .reihe .knopf{padding:8px 18px}
+  .jetztknopf{margin-top:8px}
+}
+.vollbild{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;margin-left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.knopf.zart{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.start svg{width:min(460px,92vw)}
+</style>
+</head>
+<body>
+<style>
+.kopf{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding-bottom:12px}
+.kopf[hidden]{display:none}.kopf h1{font-family:Caveat,cursive;font-size:clamp(40px,7vw,58px);line-height:1;margin:0}
+.kopf p{margin:2px 0 0;color:var(--leise)}
+.zurueck{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:700}
+</style>
+<header class="band kopf" id="kopf" hidden>
+  <div><h1>Weihnachts-Preview</h1><p>Ritter und Prinzessin gegen den Riesen-Weihnachtsmann</p></div>
+  <div><button class="zurueck" id="zurueck">Zur Startseite</button><button class="vollbild" id="vollbild" hidden>Vollbild</button></div>
+</header>
+<main class="band" style="padding-top:0">
+<style>
+.start{max-width:760px;margin:0 auto;text-align:center;padding-top:clamp(10px,4vw,40px)}
+.start h1{font-family:Caveat,cursive;font-size:clamp(56px,12vw,96px);line-height:1;margin:0}
+.start p{font-size:clamp(18px,3vw,22px);margin:10px auto 18px;max-width:40ch;text-wrap:balance}
+.start svg{width:min(420px,90vw);height:auto;display:block;margin:0 auto 18px}
+.knopf.gross{font-size:21px;padding:14px 38px}
+.einleitung{max-width:640px;margin:clamp(10px,4vw,40px) auto 0}
+.einleitung .zettel{max-width:none;transform:rotate(-.5deg);text-align:left;padding:clamp(20px,4vw,36px)}
+.einleitung .zettel p{font-size:clamp(17px,2.6vw,20px)}
+.paarbild{width:100%;height:auto;display:block;margin:6px 0 18px;border:2px solid #22183a;border-radius:16px}
+</style>
+<section data-v="menu" class="an">
+  <div class="start">
+    <svg viewBox="0 0 460 300" role="img" aria-label="Verschneites Schloss bei Nacht mit Christbaum">
+      <rect width="460" height="300" rx="20" fill="#1b2350"/>
+      <g fill="#fff3c4"><circle cx="60" cy="40" r="2"/><circle cx="200" cy="30" r="1.5"/><circle cx="330" cy="50" r="2"/><circle cx="420" cy="90" r="1.5"/><circle cx="120" cy="90" r="1.5"/></g>
+      <circle cx="380" cy="60" r="26" fill="#fff3c4"/>
+      <rect x="40" y="110" width="150" height="150" fill="#8d93b3" stroke="#22183a" stroke-width="3"/><rect x="30" y="80" width="60" height="180" fill="#9aa0c0" stroke="#22183a" stroke-width="3"/>
+      <path d="M28 80L60 30L92 80Z" fill="#e8385f" stroke="#22183a" stroke-width="3"/>
+      <rect x="48" y="120" width="22" height="34" rx="11" fill="#ffd54a" stroke="#22183a" stroke-width="2"/><rect x="120" y="150" width="22" height="34" rx="11" fill="#ffd54a" stroke="#22183a" stroke-width="2"/>
+      <path d="M100 260v-50a25 25 0 0 1 50 0v50Z" fill="#5a3825" stroke="#22183a" stroke-width="3"/>
+      <path d="M300 262l-60 0 38-52h-24l34-48h-18l30-42 30 42h-18l34 48h-24l38 52z" fill="#3d6b4f" stroke="#22183a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M300 112l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffd54a"/>
+      <circle cx="290" cy="200" r="6" fill="#e8385f"/><circle cx="316" cy="230" r="6" fill="#ffd54a"/><circle cx="284" cy="244" r="6" fill="#5b8dd6"/><circle cx="312" cy="176" r="5" fill="#ffd54a"/>
+      <path d="M0 262Q120 250 230 262T460 258V300H0Z" fill="#eef3fb"/>
+      <g fill="#fff"><circle cx="30" cy="150" r="3"/><circle cx="220" cy="120" r="2.5"/><circle cx="410" cy="190" r="3"/><circle cx="250" cy="60" r="2"/><circle cx="160" cy="40" r="2.5"/></g>
+    </svg>
+    <h1>Weihnachts-Preview</h1>
+    <p>Ritter und Prinzessin gegen den Riesen-Weihnachtsmann.</p>
+    <button class="knopf gross" id="startLos">Spiel starten</button>
+  </div>
+</section>
+<style>
+.anzeige{max-width:1200px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.anzeige div{background:var(--karte);border:2px solid var(--ink);border-radius:12px;padding:4px 12px;font-weight:700;white-space:nowrap}
+.anzeige b{font-variant-numeric:tabular-nums}
+.herz{color:#e8385f}.herz.weg{color:var(--leise);opacity:.4}
+.szene{position:relative;max-width:1200px;margin:0 auto;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#22183a;touch-action:manipulation}
+.szene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.deckblatt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(34,24,58,.55)}
+.deckblatt[hidden]{display:none}
+.zettel{background:#fffdf5;color:#22183a;border:2px solid #22183a;border-radius:18px;box-shadow:6px 6px 0 #22183a;padding:clamp(14px,3vw,28px);max-width:460px;text-align:center;transform:rotate(-.8deg)}
+.zettel h2{font-family:Caveat,cursive;font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 6px}
+.zettel p{margin:0 0 12px}.zettel .knopf{margin:4px}
+.zettel .klein{font-size:14px;color:#5a4a2a}
+.plopp{animation:plopp .35s ease;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes plopp{50%{transform:scale(1.06,.95)}}
+.puh{animation:puh 1.6s ease-out forwards;transform-box:fill-box}
+@keyframes puh{from{opacity:0;transform:translateY(10px)}25%{opacity:1}to{opacity:0;transform:translateY(-40px)}}
+.hilfe{max-width:1200px;margin:10px auto 0;color:var(--leise);font-size:15px;text-align:center}
+@media (max-width:600px){.szene{border-radius:12px}.zettel p{font-size:15px}}
+</style><style>
+.zielknoepfe{max-width:1200px;margin:12px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zielknoepfe button{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:8px 6px;font-weight:800;display:grid;justify-items:center;gap:2px;touch-action:manipulation}
+.zielknoepfe button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.zielknoepfe svg{width:56px;height:40px}.zielknoepfe .taste{font-style:normal}@media(max-width:600px){.zielknoepfe .taste{display:none}.zielknoepfe button{font-size:14px}}
+.wackel{animation:wackelt .3s}@keyframes wackelt{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.jetztknopf{display:block;margin:12px auto 0;font-size:20px;padding:12px 40px;touch-action:manipulation}
+</style><style>
+.launebalken{display:inline-block;width:120px;height:14px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;vertical-align:middle;background:light-dark(#fff,#2a2148)}
+.launebalken i{display:block;height:100%;transition:background .3s}
+</style>
+<section data-v="s6">
+  <div class="anzeige">
+    <div>Zeit <b id="wZeit">0 s</b> / <span id="wMax">40</span> s</div>
+    <div>Keramik <b id="wKeramik">0</b></div>
+    <div>Weihnachtsmann <span class="launebalken"><i id="wHP" style="width:100%;background:#e8385f"></i></span></div>
+  </div>
+  <div class="szene">
+    <svg id="wSvg" viewBox="0 0 1200 520" role="img" aria-label="Verschneiter Schlosshof: Ritterin auf weißem Pferd und Prinzessin kämpfen gegen einen riesigen Weihnachtsmann">
+      <defs>
+        <linearGradient id="wHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2350"/><stop offset="1" stop-color="#55679e"/></linearGradient>
+      </defs>
+      <rect width="1200" height="520" fill="url(#wHimmel)"/>
+      <g fill="#fff3c4"><circle cx="90" cy="40" r="2"/><circle cx="300" cy="70" r="1.5"/><circle cx="520" cy="30" r="2"/><circle cx="660" cy="90" r="1.5"/><circle cx="760" cy="40" r="2"/><circle cx="1150" cy="60" r="2"/><circle cx="420" cy="120" r="1.5"/><circle cx="1010" cy="130" r="1.5"/></g>
+      <circle cx="610" cy="80" r="34" fill="#fff3c4"/><circle cx="596" cy="70" r="30" fill="#24306a" opacity=".0"/>
+      <g id="wSchloss">
+        <rect x="0" y="170" width="250" height="300" fill="#8d93b3" stroke="#22183a" stroke-width="3"/>
+        <rect x="-10" y="110" width="90" height="360" fill="#9aa0c0" stroke="#22183a" stroke-width="3"/>
+        <path d="M-10 110v-20h18v20h18v-20h18v20h18v-20h18v20" fill="#9aa0c0" stroke="#22183a" stroke-width="3"/>
+        <path d="M0 170v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18" fill="#8d93b3" stroke="#22183a" stroke-width="3"/>
+        <path d="M-12 110L35 40L82 110Z" fill="#e8385f" stroke="#22183a" stroke-width="3"/>
+        <rect x="22" y="160" width="26" height="40" rx="13" fill="#ffd54a" stroke="#22183a" stroke-width="2"/>
+        <rect x="130" y="230" width="26" height="40" rx="13" fill="#ffd54a" stroke="#22183a" stroke-width="2"/><rect x="190" y="230" width="26" height="40" rx="13" fill="#ffd54a" stroke="#22183a" stroke-width="2"/>
+        <path d="M110 470v-80a35 35 0 0 1 70 0v80Z" fill="#5a3825" stroke="#22183a" stroke-width="3"/>
+        <path d="M-10 110h92M0 170h250" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <g id="wBaum"><path d="M300 470l-46 0 30-40h-20l28-38h-16l24-34 24 34h-16l28 38h-20l30 40z" fill="#3d6b4f" stroke="#22183a" stroke-width="3" stroke-linejoin="round" transform="translate(0,0)"/><circle cx="296" cy="420" r="4" fill="#e8385f"/><circle cx="312" cy="440" r="4" fill="#ffd54a"/><circle cx="290" cy="452" r="4" fill="#5b8dd6"/><circle cx="306" cy="398" r="4" fill="#ffd54a"/><path d="M306 352l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd54a"/></g>
+      <rect y="440" width="1200" height="80" fill="#eef3fb"/>
+      <path d="M0 440Q150 428 300 440T600 438T900 442T1200 436" fill="none" stroke="#c9d4ea" stroke-width="3"/>
+      <g id="wWM"></g>
+      <g id="wRitter"></g>
+      <g id="wPrinz"></g>
+      <g id="wGeschenke"></g>
+      <g id="wKeramikFlug"></g>
+      <g id="wScherben"></g>
+      <g id="wSchnee" fill="#fff"></g>
+      <g id="wBlasen"></g>
+      <g id="wFx"></g>
+    </svg>
+    <div class="deckblatt" id="wStart">
+      <div class="zettel">
+        <h2>Weihnachtsspecial</h2>
+        <p>Ein Riesen-Weihnachtsmann verstellt euch den Weg! Ritter Carina legt sich natürlich gleich mit ihm an. Du bist die Prinzessin und weißt, dass sie das alleine keinesfalls schafft. Um ihr zu helfen, wirfst du deine Keramik: Vasen, Teller, kleine Skulpturen. Wirf nicht, wenn er sich hinter seinem Sack versteckt, und schieß seine Geschenke ab, bevor sie dich treffen.</p>
+        <button class="knopf" id="wLos">Los geht's</button>
+        <p class="klein" style="margin:10px 0 0">Werfen: aufs Bild tippen, Leertaste oder Knopf „Werfen“.</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="wEnde" hidden>
+      <div class="zettel">
+        <h2 id="wEndtitel"></h2>
+        <p id="wEndtext"></p>
+        <button class="knopf" id="wNochmal">Nochmal</button> <button class="knopf zart" id="wZurStart">Zur Startseite</button>
+      </div>
+    </div>
+  </div>
+  <button class="knopf jetztknopf" id="wWerfen">Werfen!</button>
+  <p class="hilfe">Am Handy am besten quer halten.</p>
+</section>
+</main>
+<script>
+{
+// ================= HIER ANPASSEN =================
+// Weihnachtsspecial
+const WEIHNACHT_DAUER = 40;      // Sekunden, dann fliegt der Weihnachtsmann davon
+const WEIHNACHT_KERAMIK = 15;    // so viele Stücke hat die Prinzessin
+const WEIHNACHT_SCHNELL = 25;    // schneller gewonnen = 2 Zutaten
+const WEIHNACHT_CARINA = ["Für die Prinzessin!", "Nimm das, Weihnachtsmann!", "Hü, Schimmel!", "Ich mach das schon!"];
+const WEIHNACHT_PRINZESSIN = ["Die war eh nicht so schön!", "Meine beste Vase!", "Achtung, Teller!", "Das war ein Unikat!", "Ich mach eh eine neue."];
+const WEIHNACHT_WM = ["Ho ho ho!", "Keine Geschenke für euch!", "Mein schöner Mantel!", "Aua, mein Bart!"];
+const WEIHNACHT_SIEG = "Schon gut, schon gut! Frohe Weihnachten!";
+const WEIHNACHT_WEG = "Ho ho ho! Bis nächstes Jahr!";
+// ================= ENDE ANPASSEN =================
+
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const zufall = a => a[Math.floor(Math.random() * a.length)];
+const ARTEN = ["schal", "socken", "jacke", "haube"];
+const MASSE = {schal: {b: 64, h: 24}, socken: {b: 44, h: 34}, jacke: {b: 68, h: 42}, haube: {b: 42, h: 41}};
+const BODEN = 480;
+
+const S = ' stroke="#22183a" stroke-width="2" stroke-linejoin="round"';
+function gesicht(extraMund) {
+  return '<path d="M12.5-135q4 3 0 6" fill="#f2c9a5"' + S + '/>' +
+    '<circle cx="6" cy="-134" r="1.8" fill="#22183a"/><path d="M5-137l4-1" stroke="#22183a" stroke-width="1.5" stroke-linecap="round"/>' + extraMund;
+}
+function blaseHTML(p) {
+  return '<g id="' + p + '" opacity="0"><rect id="' + p + 'R" rx="12" height="40" fill="#fff" stroke="#22183a" stroke-width="2.5"/><path id="' + p + 'S" d="M0 0l10 14l8-14z" fill="#fff" stroke="#22183a" stroke-width="2.5" stroke-linejoin="round"/><text id="' + p + 'T" font-family="Nunito,sans-serif" font-weight="700" font-size="19" fill="#22183a"></text></g>';
+}
+// Sprechblase
+function zeichneBlase(p, b, kopfX, kopfY, dt, lo = 10, hi = 1190, mitte = kopfX) {
+  b.rest -= dt;
+  const an = b.rest > 0 && b.text;
+  $(p).setAttribute("opacity", an ? 1 : 0);
+  if (!an) return;
+  if ($(p + "T").textContent !== b.text) $(p + "T").textContent = b.text;
+  const breite = b.text.length * 10 + 28;
+  const bx = Math.min(hi - breite, Math.max(lo, mitte - breite / 2)), by = kopfY - 50;
+  $(p + "R").setAttribute("x", bx); $(p + "R").setAttribute("y", by); $(p + "R").setAttribute("width", breite);
+  $(p + "T").setAttribute("x", bx + 14); $(p + "T").setAttribute("y", by + 27);
+  $(p + "S").setAttribute("transform", "translate(" + Math.min(bx + breite - 24, Math.max(bx + 8, kopfX - 9)) + "," + (by + 38) + ")");
+}
+function effekt(ebene, x, y, text, farbe) {
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", "middle");
+  t.setAttribute("font-family", "Caveat,cursive"); t.setAttribute("font-size", "40"); t.setAttribute("fill", farbe || "#22183a");
+  t.setAttribute("class", "puh"); t.textContent = text;
+  $(ebene).appendChild(t);
+  setTimeout(() => t.remove(), 1700);
+}
+// =============== Weihnachtsspecial ===============
+function figurPrinzessin() {
+  // die Freundin als Prinzessin: Krone, rosa Kleid, Brille; rechter Arm wirft (Gruppe wArm)
+  return '<rect x="-20" y="-110" width="8" height="46" rx="4" fill="#f2a7c3"' + S + '/>' +
+    '<path d="M-13-72Q-15-92-13-112Q0-119 13-112Q15-92 13-72L32-2Q0 5-32-2Z" fill="#f2a7c3"' + S + '/>' +
+    '<path d="M-13-72H13M-26-14Q0-8 26-14" stroke="#e8879f" stroke-width="3" fill="none"/>' +
+    '<rect x="-4" y="-122" width="8" height="10" fill="#f2c9a5"/>' +
+    '<circle cy="-132" r="13" fill="#f2c9a5"' + S + '/>' +
+    '<path d="M-14-128Q-16-147 0-147Q14-147 13-135Q8-140 2-140Q-7-140-10-134Q-11-128-14-125Z" fill="#5a3825"' + S + '/>' +
+    '<path d="M-10-146l3-10 5 6 4-8 4 8 5-6 2 10z" fill="#ffd54a"' + S + '/>' +
+    gesicht('<path d="M5-126q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>') +
+    '<g fill="none" stroke="#22183a" stroke-width="1.8"><circle cx="6" cy="-134" r="3.6"/><path d="M2.5-134h-9"/></g>' +
+    '<g id="wArm"><rect x="-4" y="-110" width="8" height="46" rx="4" fill="#f2a7c3"' + S + '/><circle cy="-62" r="4" fill="#f2c9a5"' + S + '/></g>';
+}
+function figurRitter() {
+  // Carina in Rüstung auf weißem Pferd, Blick nach rechts; Beine des Pferds: wP1..wP4, Schwertarm: wSchwert
+  const s = S, bein = (id, x) => '<g id="' + id + '"><rect x="' + (x - 5) + '" y="-56" width="10" height="52" rx="4" fill="#fafafa"' + s + '/><rect x="' + (x - 6) + '" y="-8" width="12" height="8" rx="2" fill="#5a5f7a"' + s + '/></g>';
+  return '<path d="M-58-78q-26 4-24 40q8-24 22-30" fill="#d9d9e3"' + s + '/>' +
+    bein("wP1", -40) + bein("wP2", -24) +
+    '<ellipse cx="0" cy="-74" rx="62" ry="26" fill="#fafafa"' + s + '/>' +
+    bein("wP3", 30) + bein("wP4", 46) +
+    '<path d="M42-88L62-128Q66-134 74-132L92-118Q96-110 88-108L70-108L58-80Z" fill="#fafafa"' + s + '/>' +
+    '<path d="M60-130q-14 12-22 40" stroke="#d9d9e3" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+    '<path d="M66-132l2-10 6 8" fill="#fafafa"' + s + '/><circle cx="80" cy="-122" r="2" fill="#22183a"/>' +
+    '<path d="M-22-98h44l-4 20h-36z" fill="#e8385f"' + s + '/>' +
+    // Reiterin
+    '<path d="M-6-96v34" stroke="#22183a" stroke-width="12" stroke-linecap="round"/><path d="M-6-96v34" stroke="#c9cdd6" stroke-width="8" stroke-linecap="round"/>' +
+    '<path d="M-13-94Q-15-116-11-138Q0-145 11-138Q15-116 13-94Z" fill="#c9cdd6"' + s + '/><path d="M-10-118h20M0-138v44" stroke="#9aa0b5" stroke-width="2"/>' +
+    '<rect x="-4" y="-148" width="8" height="10" fill="#f2c9a5"/>' +
+    '<ellipse cx="-14" cy="-152" rx="6" ry="5" fill="#ffe07a"' + s + '/>' +
+    '<circle cy="-158" r="13" fill="#f2c9a5"' + s + '/>' +
+    '<path d="M-14-156Q-15-175 0-175Q14-175 14-160H4V-156Z" fill="#c9cdd6"' + s + '/><path d="M-2-175q-14-14-24 2" stroke="#e8385f" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="7" cy="-157" r="1.8" fill="#22183a"/><path d="M6-150q4 2.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<g id="wSchwert"><rect x="2" y="-140" width="30" height="8" rx="4" fill="#c9cdd6"' + s + '/><circle cx="34" cy="-136" r="4.5" fill="#f2c9a5"' + s + '/><path d="M26-136h16" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><path d="M31-140V-200l3-8 3 8V-140Z" fill="#eef1f8"' + s + '/></g>';
+}
+function figurWeihnachtsmann() {
+  const s = S;
+  return '<rect x="-62" y="-34" width="52" height="34" rx="6" fill="#22183a"/><rect x="10" y="-34" width="52" height="34" rx="6" fill="#22183a"/>' +
+    '<rect x="-56" y="-120" width="42" height="90" fill="#c22d3c"' + s + '/><rect x="14" y="-120" width="42" height="90" fill="#c22d3c"' + s + '/>' +
+    '<path d="M-112-115Q-138-260-62-305Q0-326 62-305Q138-260 112-115Z" fill="#d42c3c"' + s + '/>' +
+    '<rect x="-116" y="-132" width="232" height="24" rx="12" fill="#fff"' + s + '/>' +
+    '<path d="M0-300V-132" stroke="#fff" stroke-width="16"/>' +
+    '<rect x="-122" y="-200" width="244" height="26" fill="#22183a"/><rect x="-24" y="-206" width="48" height="38" rx="4" fill="none" stroke="#ffd54a" stroke-width="6"/>' +
+    '<path d="M-84-286Q-140-250-150-196" stroke="#22183a" stroke-width="46" fill="none" stroke-linecap="round"/><path d="M-84-286Q-140-250-150-196" stroke="#d42c3c" stroke-width="40" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="-152" cy="-190" r="20" fill="#22183a"/>' +
+    '<circle cx="-10" cy="-345" r="46" fill="#f2c9a5"' + s + '/>' +
+    '<path d="M-58-348Q-64-268-10-250Q42-268 38-348Q12-318-10-320Q-32-318-58-348Z" fill="#fff"' + s + '/>' +
+    '<path d="M-48-332q14-10 24 0q10-10 22 0" fill="#fff"' + s + '/>' +
+    '<circle cx="-44" cy="-344" r="9" fill="#e8385f"' + s + '/>' +
+    '<circle cx="-30" cy="-362" r="3.5" fill="#22183a"/><path d="M-40-374h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M-56-376Q-40-438 22-432Q66-424 80-380Z" fill="#d42c3c"' + s + '/>' +
+    '<rect x="-62" y="-390" width="134" height="24" rx="12" fill="#fff"' + s + '/><circle cx="84" cy="-386" r="15" fill="#fff"' + s + '/>' +
+    '<g id="wSack"><path id="wSackArm" stroke="#d42c3c" stroke-width="34" fill="none" stroke-linecap="round"/>' +
+    '<g id="wSackBeutel"><path d="M-62 0Q-84-92-36-124Q0-136 36-124Q84-92 62 0Z" fill="#8b5a2b"' + s + '/><path d="M-30-118q30 14 60 0" stroke="#5a3825" stroke-width="6" fill="none"/><path d="M-40-60q40 10 80 0" stroke="#a8703f" stroke-width="3" fill="none"/></g></g>';
+}
+const KERAMIK = [
+  '<path d="M-6-18h12v5q9 4 9 13 0 9-8 13h-14q-8-4-8-13 0-9 9-13z" fill="#fdfdf8"' + S + '/><path d="M-8-2h16M-9 5h18" stroke="#5b8dd6" stroke-width="3"/>',
+  '<ellipse rx="18" ry="7" fill="#fdfdf8"' + S + '/><ellipse rx="10" ry="3.5" fill="none" stroke="#5b8dd6" stroke-width="2.5"/>',
+  '<path d="M-10 14h20l-3-8h-14z" fill="#c98d5a"' + S + '/><path d="M-6 6q-2-10 6-12q8 2 6 12z" fill="#e6c48f"' + S + '/><circle cy="-12" r="7" fill="#e6c48f"' + S + '/>',
+  '<path d="M-10-16h20l-3 30h-14z" fill="#c98d5a"' + S + '/><path d="M-9-6h18" stroke="#fdfdf8" stroke-width="3"/>'
+];
+const GESCHENK = '<rect x="-16" y="-14" width="32" height="28" rx="3" fill="#7cc072"' + S + '/><path d="M0-14v28M-16 0h32" stroke="#e8385f" stroke-width="5"/><path d="M0-14q-10-10-12 0M0-14q10-10 12 0" fill="none" stroke="#e8385f" stroke-width="3"/>';
+
+const S6 = (() => {
+  const PX = 150, RX0 = 420, RX_ANGRIFF = 760, WX = 960, BODEN_W = 470;
+  const HAND = {x: 162, y: 380}, ZIEL = {x: 940, y: 260};
+  let modus, zeit, hp, keramik, kuehl, betaeubt, wurfT, fluege, geschenke, scherben, schild, schildZiel, schildT, geschenkT, ritter, endZeit, schnee, t, blasen;
+  $("wPrinz").innerHTML = figurPrinzessin();
+  $("wRitter").innerHTML = figurRitter();
+  $("wWM").innerHTML = figurWeihnachtsmann();
+  $("wBlasen").innerHTML = blaseHTML("wBP") + blaseHTML("wBR") + blaseHTML("wBW");
+  schnee = Array.from({length: 45}, (_, i) => ({x: (i * 271) % 1200, y: (i * 97) % 520, r: 1.5 + (i % 3), v: 30 + (i % 5) * 12}));
+  $("wSchnee").innerHTML = schnee.map((f, i) => '<circle id="wF' + i + '" r="' + f.r + '"/>').join("");
+  t = 0;
+
+  function reset() {
+    (fluege || []).forEach(f => f.el.remove()); (geschenke || []).forEach(g => g.el.remove()); (scherben || []).forEach(g => g.el.remove());
+    modus = "start"; zeit = 0; hp = 100; keramik = WEIHNACHT_KERAMIK; kuehl = 0; betaeubt = 0; wurfT = 9; endZeit = 0;
+    fluege = []; geschenke = []; scherben = []; schild = 0; schildZiel = 0; schildT = 3; geschenkT = 3.5;
+    ritter = {x: RX0, phase: "warten", t: 2, schwung: 0, getroffen: false, lauf: 0};
+    blasen = {p: {text: "", rest: 0}, r: {text: "", rest: 0}, w: {text: "", rest: 0}};
+    $("wFx").innerHTML = ""; anzeige();
+    $("wStart").hidden = false; $("wEnde").hidden = true;
+  }
+  function start() { reset(); $("wStart").hidden = true; modus = "spiel"; blasen.w = {text: "Ho ho ho!", rest: 1.5}; }
+  function anzeige() {
+    $("wZeit").textContent = Math.floor(Math.min(zeit, WEIHNACHT_DAUER)) + " s";
+    $("wKeramik").textContent = keramik;
+    $("wHP").style.width = Math.max(0, hp) + "%";
+  }
+  function werfen() {
+    if (modus !== "spiel" || betaeubt > 0 || kuehl > 0 || keramik <= 0) return;
+    keramik--; kuehl = 0.45; wurfT = 0;
+    const el = document.createElementNS(NS, "g"); el.innerHTML = zufall(KERAMIK);
+    $("wKeramikFlug").appendChild(el);
+    fluege.push({el, f: 0, zy: ZIEL.y + (Math.random() - 0.5) * 80, dreh: (Math.random() < 0.5 ? -1 : 1) * (400 + Math.random() * 300)});
+    if (Math.random() < 0.3) blasen.p = {text: zufall(WEIHNACHT_PRINZESSIN), rest: 1.4};
+    anzeige();
+  }
+  function splitter(x, y, farben) {
+    for (let i = 0; i < 7; i++) {
+      const el = document.createElementNS(NS, "path");
+      el.setAttribute("d", "M0-5l5 8h-10z"); el.setAttribute("fill", zufall(farben)); el.setAttribute("stroke", "#22183a"); el.setAttribute("stroke-width", "1");
+      $("wScherben").appendChild(el);
+      scherben.push({el, x, y, vx: (Math.random() - 0.5) * 360, vy: -120 - Math.random() * 220, rot: Math.random() * 360, rest: 0.7});
+    }
+  }
+  function schaden(n, x, y) {
+    hp = Math.max(0, hp - n);
+    if (Math.random() < 0.35) blasen.w = {text: zufall(WEIHNACHT_WM), rest: 1.3};
+    $("wWM").setAttribute("opacity", 0.6);
+    setTimeout(() => $("wWM").setAttribute("opacity", 1), 120);
+  }
+  function tick(dt) {
+    t += dt;
+    if (modus === "spiel") {
+      zeit += dt;
+      kuehl = Math.max(0, kuehl - dt); betaeubt = Math.max(0, betaeubt - dt);
+      // Sack als Schild: wird angekündigt, indem er langsam hochgeht
+      schildT -= dt;
+      if (schildT <= 0) {
+        if (schildZiel === 0) { schildZiel = 1; schildT = 1.3 + Math.random() * 0.8; }
+        else { schildZiel = 0; schildT = 2.2 + Math.random() * 2; }
+      }
+      // Geschenke werfen
+      geschenkT -= dt;
+      if (geschenkT <= 0 && schildZiel === 0) {
+        geschenkT = 3.2 + Math.random() * 1.8;
+        const el = document.createElementNS(NS, "g"); el.innerHTML = GESCHENK; $("wGeschenke").appendChild(el);
+        geschenke.push({el, f: 0, dauer: 1.6});
+        blasen.w = {text: "Ho ho ho!", rest: 1.2};
+      }
+      // Ritterin Carina
+      const r = ritter;
+      if (r.phase === "warten") { r.t -= dt; r.lauf = 0; if (r.t <= 0) { r.phase = "angriff"; if (Math.random() < 0.6) blasen.r = {text: zufall(WEIHNACHT_CARINA), rest: 1.5}; } }
+      else if (r.phase === "angriff") { r.x += 480 * dt; r.lauf += dt * 16; if (r.x >= RX_ANGRIFF) { r.x = RX_ANGRIFF; r.phase = "schlag"; r.t = 0; r.getroffen = false; } }
+      else if (r.phase === "schlag") {
+        r.t += dt; r.schwung = Math.sin(Math.min(1, r.t / 0.35) * Math.PI);
+        if (!r.getroffen && r.t > 0.18) {
+          r.getroffen = true;
+          if (schild > 0.6) effekt("wFx", 860, 230, "Klong!"); else { schaden(5); effekt("wFx", 860, 230, "Zack!", "#e8385f"); }
+        }
+        if (r.t > 0.4) { r.phase = "zurueck"; r.schwung = 0; }
+      }
+      else if (r.phase === "zurueck") { r.x -= 340 * dt; r.lauf += dt * 14; if (r.x <= RX0) { r.x = RX0; r.phase = "warten"; r.t = 2 + Math.random() * 1.2; } }
+      // Keramik im Flug
+      for (let i = fluege.length - 1; i >= 0; i--) {
+        const k = fluege[i];
+        k.f += dt / 0.75;
+        k.x = HAND.x + (ZIEL.x - HAND.x) * k.f; k.y = HAND.y + (k.zy - HAND.y) * k.f - 170 * Math.sin(Math.PI * Math.min(1, k.f));
+        // trifft ein Geschenk in der Luft?
+        const g = geschenke.find(g => Math.hypot(g.x - k.x, g.y - k.y) < 36);
+        if (g) {
+          splitter(k.x, k.y, ["#fdfdf8", "#5b8dd6", "#7cc072", "#e8385f"]); effekt("wFx", k.x, k.y - 20, "Peng!", "#e8385f");
+          k.el.remove(); fluege.splice(i, 1); g.el.remove(); geschenke.splice(geschenke.indexOf(g), 1); continue;
+        }
+        if (k.f >= 1) {
+          k.el.remove(); fluege.splice(i, 1);
+          if (schild > 0.6) { effekt("wFx", ZIEL.x - 60, k.y - 30, "Dong!"); splitter(ZIEL.x - 80, k.y, ["#fdfdf8", "#5b8dd6"]); }
+          else { schaden(12); effekt("wFx", ZIEL.x, k.y - 30, "Klirr!", "#5b8dd6"); splitter(ZIEL.x - 20, k.y, ["#fdfdf8", "#5b8dd6", "#c98d5a"]); }
+        }
+      }
+      // Geschenke im Flug zur Prinzessin
+      for (let i = geschenke.length - 1; i >= 0; i--) {
+        const g = geschenke[i];
+        g.f += dt / g.dauer;
+        g.x = 810 + (PX + 10 - 810) * g.f; g.y = 270 + (400 - 270) * g.f - 150 * Math.sin(Math.PI * Math.min(1, g.f));
+        if (g.f >= 1) {
+          g.el.remove(); geschenke.splice(i, 1);
+          betaeubt = 1.2; effekt("wFx", PX, 300, "Au!", "#e8385f"); splitter(PX, 360, ["#7cc072", "#e8385f"]);
+          blasen.p = {text: "Hey!", rest: 1};
+        }
+      }
+      if (hp <= 0) { modus = "sieg"; endZeit = 0; blasen.w = {text: WEIHNACHT_SIEG, rest: 999}; blasen.r = {text: "Gewonnen!", rest: 999}; fluege.forEach(k => k.el.remove()); geschenke.forEach(g => g.el.remove()); fluege = []; geschenke = []; }
+      else if (zeit >= WEIHNACHT_DAUER || (keramik === 0 && !fluege.length && hp > 0 && zeit > WEIHNACHT_DAUER - 1)) { modus = "weg"; endZeit = 0; blasen.w = {text: WEIHNACHT_WEG, rest: 999}; fluege.forEach(k => k.el.remove()); geschenke.forEach(g => g.el.remove()); fluege = []; geschenke = []; }
+      anzeige();
+    } else if (modus === "sieg" || modus === "weg") {
+      endZeit += dt;
+      schildZiel = 0;
+      if (ritter.x > RX0) { ritter.x = Math.max(RX0, ritter.x - 340 * dt); ritter.lauf += dt * 14; }
+      if (endZeit > 2.8) {
+        modus = "ende";
+        if (hp <= 0) {
+          $("wEndtitel").textContent = "Das Schloss ist gerettet!";
+          $("wEndtext").textContent = "Ritterin Carina und die Prinzessin haben den Riesen-Weihnachtsmann besiegt, in " + Math.round(zeit) + " Sekunden. Übrige Keramik: " + keramik + ".";
+                  } else {
+          $("wEndtitel").textContent = "Er ist entwischt!";
+          $("wEndtext").textContent = "Der Riesen-Weihnachtsmann ist mit seinem Schlitten davongeflogen. Nächstes Jahr dann.";
+        }
+        $("wEnde").hidden = false; $("wNochmal").focus();
+      }
+    }
+    // ---- Zeichnen ----
+    schild += (schildZiel - schild) * Math.min(1, dt * 5);
+    // Weihnachtsmann
+    let wmT = "translate(" + WX + "," + (BODEN_W - Math.abs(Math.sin(t * 2)) * 4).toFixed(1) + ")";
+    if (modus === "sieg" || (modus === "ende" && hp <= 0)) wmT = "translate(" + (WX + 40) + "," + BODEN_W + ") rotate(" + Math.min(80, endZeit * 60).toFixed(1) + ") translate(-40,0)";
+    if (modus === "weg" || (modus === "ende" && hp > 0)) wmT = "translate(" + (WX + endZeit * 120).toFixed(1) + "," + (BODEN_W - endZeit * endZeit * 90).toFixed(1) + ") scale(" + Math.max(0.3, 1 - endZeit * 0.2).toFixed(2) + ")";
+    $("wWM").setAttribute("transform", wmT);
+    const sx = 104 + (-150 - 104) * schild, sy = -110 + (-150 + 110) * schild;
+    $("wSackBeutel").setAttribute("transform", "translate(" + sx.toFixed(1) + "," + (sy + 40).toFixed(1) + ") scale(" + (1 + schild * 0.35).toFixed(2) + ")");
+    $("wSackArm").setAttribute("d", "M84-286Q" + ((84 + sx) / 2 + 40) + " " + (-240 + schild * 10) + " " + sx.toFixed(1) + " " + (sy - 70).toFixed(1));
+    // Ritterin
+    const r = ritter, lauf = r.lauf ? Math.sin(r.lauf) : 0;
+    $("wRitter").setAttribute("transform", "translate(" + r.x.toFixed(1) + "," + (BODEN_W - Math.abs(lauf) * 6).toFixed(1) + ")");
+    ["wP1", "wP3"].forEach(id => $(id).setAttribute("transform", "rotate(" + (lauf * 22).toFixed(1) + "," + (id === "wP1" ? -40 : 30) + ",-56)"));
+    ["wP2", "wP4"].forEach(id => $(id).setAttribute("transform", "rotate(" + (-lauf * 22).toFixed(1) + "," + (id === "wP2" ? -24 : 46) + ",-56)"));
+    $("wSchwert").setAttribute("transform", "rotate(" + (-30 + r.schwung * 110).toFixed(1) + ",6,-136)");
+    // Prinzessin: Wurfbewegung
+    wurfT += dt;
+    const w = wurfT < 0.12 ? wurfT / 0.12 * 160 : wurfT < 0.3 ? 160 + (wurfT - 0.12) / 0.18 * 90 : Math.min(360, 250 + (wurfT - 0.3) * 600);
+    $("wArm").setAttribute("transform", "rotate(" + (w % 360).toFixed(1) + ",0,-108)");
+    $("wPrinz").setAttribute("transform", "translate(" + PX + "," + BODEN_W + ") scale(0.8)");
+    $("wPrinz").setAttribute("opacity", betaeubt > 0 && Math.floor(betaeubt * 10) % 2 ? 0.4 : 1);
+    for (const k of fluege) k.el.setAttribute("transform", "translate(" + k.x.toFixed(1) + "," + k.y.toFixed(1) + ") rotate(" + (k.f * k.dreh).toFixed(0) + ") scale(1.3)");
+    for (const g of geschenke) g.el.setAttribute("transform", "translate(" + g.x.toFixed(1) + "," + g.y.toFixed(1) + ") rotate(" + (g.f * 300).toFixed(0) + ")");
+    for (let i = scherben.length - 1; i >= 0; i--) {
+      const p = scherben[i]; p.rest -= dt; p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += 500 * dt;
+      if (p.rest <= 0) { p.el.remove(); scherben.splice(i, 1); continue; }
+      p.el.setAttribute("transform", "translate(" + p.x.toFixed(1) + "," + p.y.toFixed(1) + ") rotate(" + p.rot.toFixed(0) + ")");
+    }
+    schnee.forEach((f, i) => { f.y += f.v * dt; if (f.y > 525) f.y = -5; $("wF" + i).setAttribute("cx", (f.x + Math.sin(t + i) * 8).toFixed(1)); $("wF" + i).setAttribute("cy", f.y.toFixed(1)); });
+    zeichneBlase("wBP", blasen.p, PX + 10, 330, dt);
+    zeichneBlase("wBR", blasen.r, ritter.x, 236, dt);
+    zeichneBlase("wBW", blasen.w, WX - 70, 130, dt, 560, 1190, WX - 250);
+  }
+  $("wSvg").addEventListener("pointerdown", werfen);
+  $("wWerfen").addEventListener("click", werfen);
+  $("wLos").addEventListener("click", start);
+  $("wNochmal").addEventListener("click", start);
+  function taste(e, an) {
+    if (e.key !== " " && e.key !== "Enter") return false;
+    if (an && !e.repeat) werfen();
+    return modus === "spiel";
+  }
+  return {reset, tick, taste, loslassen() {}};
+})();
+
+
+// =============== Seiten und Hauptschleife ===============
+let aktiv = "menu", letzte = 0;
+function zeige(name) {
+  aktiv = name;
+  document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("an", x.dataset.v === name));
+  $("kopf").hidden = name === "menu";
+  if (name === "s6") S6.reset();
+  scrollTo({top: 0});
+}
+$("zurueck").addEventListener("click", () => zeige("menu"));
+$("wZurStart").addEventListener("click", () => zeige("menu"));
+// Vollbild am PC: beim Start automatisch, danach per Knopf ein- und ausschaltbar
+const amPC = () => matchMedia("(pointer:fine)").matches && innerWidth >= 900;
+function vollbild(an) {
+  try {
+    if (an && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    if (!an && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } catch (e) {}
+}
+if (document.fullscreenEnabled && amPC()) $("vollbild").hidden = false;
+$("vollbild").addEventListener("click", () => vollbild(!document.fullscreenElement));
+document.addEventListener("fullscreenchange", () => { $("vollbild").textContent = document.fullscreenElement ? "Vollbild aus" : "Vollbild"; });
+$("startLos").addEventListener("click", () => { if (amPC()) vollbild(true); zeige("s6"); });
+addEventListener("keydown", e => { if (aktiv === "s6" && S6.taste(e, true)) e.preventDefault(); });
+function schleife(t) {
+  const dt = Math.min(0.05, (t - letzte) / 1000 || 0);
+  letzte = t;
+  if (aktiv === "s6") S6.tick(dt);
+  requestAnimationFrame(schleife);
+}
+S6.reset();
+$("wMax").textContent = WEIHNACHT_DAUER;
+requestAnimationFrame(schleife);
+}
+</script>
+</body>
+</html>
