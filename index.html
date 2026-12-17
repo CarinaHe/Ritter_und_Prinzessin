@@ -42,7 +42,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 .zurueck{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:700}
 </style>
 <header class="band kopf" id="kopf" hidden>
-  <div><h1 id="kopfTitel">Die Suche nach der Prinzessin</h1><p id="kopfUnter">Die Abenteuer des Ritters von der zarten Gestalt</p></div>
+  <div><h1 id="kopfTitel">Ritter Carina und die Prinzessin</h1><p id="kopfUnter">Die Abenteuer des Ritters von der zarten Gestalt</p></div>
   <div><button class="zurueck" id="zurueck">Zu den Kapiteln</button><button class="vollbild" id="vollbild" hidden>Vollbild</button></div>
 </header>
 <main class="band" style="padding-top:0">
@@ -116,14 +116,14 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
   <div class="start liste">
     <h2>Die Abenteuer</h2>
     <div class="kapitel">
-      <button class="kap" id="zurPrinzessin"><span class="nr">Das erste Abenteuer</span><b>Die Suche nach der Prinzessin</b><span class="txt">Ein fahrender Sänger, eine traurige Ballade und eine Prinzessin, die auf ihren Ritter wartet.</span><i id="okGesamt"></i></button>
+      <button class="kap" id="zurPrinzessin"><span class="nr">Das erste Abenteuer</span><b>Ritter Carina und die Prinzessin</b><span class="txt">Ein fahrender Sänger, eine traurige Ballade und eine Prinzessin, die auf ihren Ritter wartet.</span><i id="okGesamt"></i></button>
     </div>
     <button class="knopf zart" id="zumTitel" style="margin-top:22px">Zur Startseite</button>
   </div>
 </section>
 <section data-v="prinzessin">
   <div class="start liste">
-    <h2>Die Suche nach der Prinzessin</h2>
+    <h2>Ritter Carina und die Prinzessin</h2>
     <svg class="bild" viewBox="0 0 460 300" role="img" aria-label="Im Saal der Burg Cumberland singt ein Minnesänger mit Laute. Ein paar Leute hören zu, darunter Ritter Carina in Rüstung.">
       <rect width="460" height="300" rx="20" fill="#8d82a8"/>
       <g stroke="#7a7096" stroke-width="2" fill="none"><path d="M0 50h460M0 100h460M0 150h460M0 200h460"/><path d="M60 0v50M180 0v50M300 0v50M420 0v50M120 50v50M240 50v50M360 50v50M60 100v50M180 100v50M300 100v50M420 100v50M120 150v50M240 150v50M360 150v50M60 200v50M180 200v50M300 200v50M420 200v50"/></g>
@@ -146,7 +146,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 </section>
 <section data-v="reise">
   <div class="start liste">
-    <h2>Die Suche nach der Prinzessin</h2>
+    <h2>Ritter Carina und die Prinzessin</h2>
     <svg class="bild" viewBox="0 0 460 300" role="img" aria-label="Ritter Carina reitet auf Nash einen Weg entlang, in der Ferne liegt auf einem Berg eine düstere Burg unter dunklen Wolken">
       <rect width="460" height="300" rx="20" fill="#bfe3f5"/>
       <circle cx="70" cy="56" r="24" fill="#ffe07a"/>
@@ -314,7 +314,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div class="deckblatt" id="kStart">
       <div class="zettel">
         <h2>Ein tiefer Schlaf</h2>
-        <p>Ritter Carina hat die Prinzessin gefunden. Aber sie schläft tief und fest! Tragen kann Carina sie nicht, dafür ist sie einfach zu zart gebaut. Was könnte die Prinzessin bloß aufwecken?</p>
+        <p>Ritter Carina hat die Prinzessin gefunden. Aber sie schläft tief und fest! Was könnte die Prinzessin bloß aufwecken?</p>
         <button class="knopf" id="kLos">Mal sehen</button>
       </div>
     </div>
@@ -403,7 +403,7 @@ const WEG_BAUERN = 8;            // Anzahl Bauern (Tiere: siehe ANZAHL weiter un
 const WEG_HINWEIS = "Der Sänger sagte: im Nordosten!";
 const WEG_UNTERWEGS = ["Weiter, Nash!", "Immer Richtung Nordosten.", "Ganz ruhig, Nash.", "Hinter den Bergen…"];
 const WEG_CARINA = {bauer: "Nash, das ist doch nur ein Bauer!", kuh: "Eine Kuh, Nash. Eine KUH.", schaf: "Ein Schaf! Wie gefährlich…", huhn: "Ein Huhn?! Ernsthaft, Nash?", hase: "Nash! Das war ein Hase!"};
-// Abenteuer 1: Die Suche nach der Prinzessin
+// Kapitel 2: Die düstere Burg
 const SUCHE_DAUER = 90;          // Sekunden Zeit, um die Prinzessin zu finden
 const SUCHE_WACHEN = 2;          // so viele Wachen laufen durch die Gänge (in die Zimmer gehen sie nicht)
 const SUCHE_SCHRITT = 0.17;      // Sekunden pro Feld für Carina (kleiner = schneller)
@@ -427,6 +427,7 @@ const WASNUN_GUT = "Das scheint ihr zu gefallen, sie lächelt. Aber aufwachen tu
 const WASNUN_MURREN = ["Mmmpf…", "Grmbl…", "Hmpf!"];
 const WASNUN_LAECHELN = ["Mmmh…", "Hihi…", "Zzz… schön…"];
 const WASNUN_WACH = "Mein Ritter!";
+const WASNUN_VERLOREN = "Die Prinzessin dreht sich auf die andere Seite und schnarcht weiter. Vielleicht war die Reihenfolge nicht ganz richtig? Versuch es nochmal!";
 // Kapitel 4: Die Flucht
 const DRACHE_KERAMIK = 30;       // so viele Stücke hat die Prinzessin
 const DRACHE_TREFFER = 4;        // Schaden pro Keramik-Treffer (der Drache hat 100)
@@ -1177,6 +1178,7 @@ const KUSS = (() => {
       if (raus > 3.2) {
         modus = "ende"; markiere("kuss");
         $("kEndtext").textContent = "Hand halten, Lippenbalsam, ein Kuss, und die Prinzessin ist hellwach" + (versuche > 3 ? " (nach " + versuche + " Versuchen)" : "") + ". Jetzt aber schnell raus aus der düsteren Burg!";
+        $("kEndtitel").textContent = "Aufgewacht!"; $("kWeiter").hidden = false;
         $("kEnde").hidden = false; $("kWeiter").focus();
       }
     }
@@ -1188,7 +1190,19 @@ const KUSS = (() => {
     modus = "zurueck";
   }
   function zeichne(dt) {
-    if (modus === "zurueck") { if (laufeZu(CX0, dt)) { cBlick = 1; modus = "warte"; knoepfe(true); } }
+    if (modus === "zurueck") {
+      if (laufeZu(CX0, dt)) {
+        cBlick = 1;
+        // Kuss ohne Erfolg oder alles schon probiert: das Spiel ist vorbei
+        const allesProbiert = [...$("kAktionen").children].every(b => b.classList.contains("probiert"));
+        if (akt.art === "kuss" || allesProbiert) {
+          modus = "ende";
+          $("kEndtitel").textContent = "Sie schläft weiter…";
+          $("kEndtext").textContent = WASNUN_VERLOREN;
+          $("kWeiter").hidden = true; $("kEnde").hidden = false; $("kNochmal").focus();
+        } else { modus = "warte"; knoepfe(true); }
+      }
+    }
     const bob = (modus === "raus" || (akt && !akt.da && modus === "aktion") || modus === "zurueck") ? Math.abs(Math.sin(schritt)) * 5 : 0;
     $("kCarina").setAttribute("transform", "translate(" + cx.toFixed(1) + "," + (BODEN_K - bob).toFixed(1) + ") scale(" + (SK * cBlick) + "," + SK + ") rotate(" + lehnen.toFixed(1) + ")");
     $("kCArm").setAttribute("transform", "rotate(" + (-armW * 75).toFixed(1) + ",0,-108)");
@@ -1530,7 +1544,7 @@ function zeige(name) {
   $("kopf").hidden = !TITEL[name];
   if (TITEL[name]) {
     $("kopfTitel").textContent = TITEL[name][0];
-    $("kopfUnter").textContent = "Die Suche nach der Prinzessin · Kapitel " + TITEL[name][1] + " von 4";
+    $("kopfUnter").textContent = "Ritter Carina und die Prinzessin · Kapitel " + TITEL[name][1] + " von 4";
     SPIELE[name].reset();
   }
   scrollTo({top: 0});
