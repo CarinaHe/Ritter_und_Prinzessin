@@ -67,8 +67,15 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 .wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:18px auto 0}
 .wahl .knopf{text-wrap:balance;font-size:15px;padding:8px 16px;line-height:1.3;border-radius:16px}
 .wahl .knopf.gross{font-size:15px;padding:8px 16px}
+.flackern{animation:flackern .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes flackern{to{transform:scale(.9,1.08)}}
 .noten1,.noten2,.noten3{animation:noten 2.4s ease-in-out infinite}.noten2{animation-delay:.8s}.noten3{animation-delay:1.6s}
 @keyframes noten{0%,100%{opacity:.2;transform:translateY(6px)}50%{opacity:1;transform:translateY(-4px)}}
+.abenteuer{position:relative;display:block;width:100%;max-width:620px;aspect-ratio:620/420;margin:22px auto 0;padding:0;border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:#bfe3f5;text-align:left;color:#22183a}
+.abenteuer:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}.abenteuer:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.abenteuer svg{position:absolute;inset:0;width:100%;height:100%}
+.abenteuer .atext{position:absolute;left:14px;right:14px;bottom:14px;display:grid;gap:2px;background:rgba(255,253,245,.92);border:2px solid #22183a;border-radius:14px;padding:10px 16px}
+.abenteuer .atext b{font-family:Caveat,cursive;font-size:clamp(28px,5vw,40px);line-height:1}
+.abenteuer .atext span{font-size:15px;color:#5a4a2a}
 .kap{grid-template-columns:auto 1fr}.kap .nr,.kap b,.kap span.txt,.kap i{grid-column:2}
 .kap::before{content:'';grid-row:1/span 4;width:10px;border-radius:99px;background:var(--akzent);margin-right:6px}
 #tNash{animation:zittern .18s infinite}@keyframes zittern{50%{transform:translateX(1.2px)}}
@@ -95,7 +102,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 </style>
 <section data-v="titel" class="an">
   <div class="start">
-    <svg viewBox="0 0 460 300" role="img" aria-label="Ritter Carina in Rüstung neben ihrem ängstlichen Schimmel Nash, der vor einem Schmetterling zurückschreckt">
+    <svg viewBox="0 0 460 300" role="img" aria-label="Ritter Carina in Rüstung neben ihrem ängstlichen Schimmel Nash, die vor einem Schmetterling zurückschreckt">
       <rect width="460" height="300" rx="20" fill="#bfe3f5"/>
       <circle cx="390" cy="58" r="28" fill="#ffe07a"/>
       <g fill="#fff"><ellipse cx="90" cy="60" rx="34" ry="13"/><ellipse cx="118" cy="52" rx="22" ry="12"/><ellipse cx="250" cy="40" rx="26" ry="10"/></g>
@@ -115,9 +122,27 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 <section data-v="menu">
   <div class="start liste">
     <h2>Die Abenteuer</h2>
-    <div class="kapitel">
-      <button class="kap" id="zurPrinzessin"><span class="nr">Das erste Abenteuer</span><b>Ritter Carina und die Prinzessin</b><span class="txt">Ein fahrender Sänger, eine traurige Ballade und eine Prinzessin, die auf ihren Ritter wartet.</span><i id="okGesamt"></i></button>
-    </div>
+    <button class="abenteuer" id="zurPrinzessin">
+      <svg viewBox="0 0 620 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <defs><linearGradient id="aHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7fc4"/><stop offset=".6" stop-color="#f4a38c"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>
+        <rect width="620" height="420" fill="url(#aHimmel)"/>
+        <circle cx="150" cy="120" r="42" fill="#ffe07a"/>
+        <g fill="#fff" opacity=".6"><ellipse cx="90" cy="50" rx="50" ry="10"/><ellipse cx="330" cy="40" rx="60" ry="11"/></g>
+        <path d="M300 200Q420 120 560 150L620 160V420H300Z" fill="#6f8d55"/>
+        <g transform="translate(470,128)" stroke="#22183a" stroke-width="2.5">
+          <rect x="-40" y="-20" width="80" height="44" fill="#4a4266"/>
+          <rect x="-56" y="-52" width="24" height="76" fill="#3b3357"/><rect x="32" y="-52" width="24" height="76" fill="#3b3357"/>
+          <path d="M-60-52l16-28 16 28zM28-52l16-28 16 28z" fill="#22183a"/>
+          <rect x="-48" y="-40" width="8" height="12" rx="4" fill="#ffd54a"/><rect x="40" y="-40" width="8" height="12" rx="4" fill="#ffd54a"/>
+          <path d="M-10 24v-16a10 10 0 0 1 20 0v16z" fill="#1b1430"/>
+          <g fill="#5a5f7a" stroke-width="1.5"><ellipse cx="-20" cy="-92" rx="30" ry="11"/><ellipse cx="18" cy="-100" rx="28" ry="12"/></g>
+        </g>
+        <path d="M0 230Q160 190 330 212T620 200V420H0Z" fill="#7cb46a"/>
+        <path d="M-10 330Q140 280 300 240T470 160" stroke="#e8c98a" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <g id="aReiter"></g>
+      </svg>
+      <span class="atext"><b>Ritter Carina und die Prinzessin</b><span>Ein fahrender Sänger, eine traurige Ballade und eine Prinzessin, die auf ihren Ritter wartet.</span></span>
+    </button>
     <button class="knopf zart" id="zumTitel" style="margin-top:22px">Zur Startseite</button>
   </div>
 </section>
@@ -165,6 +190,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <button class="kap" data-ziel="suche"><span class="nr">Kapitel 2</span><b>Die düstere Burg</b><i id="ok-suche"></i></button>
       <button class="kap" data-ziel="kuss"><span class="nr">Kapitel 3</span><b>Ein tiefer Schlaf</b><i id="ok-kuss"></i></button>
       <button class="kap" data-ziel="flucht"><span class="nr">Kapitel 4</span><b>Die Flucht</b><i id="ok-flucht"></i></button>
+      <button class="kap" data-ziel="heim"><span class="nr">Kapitel 5</span><b>Der Heimweg</b><i id="ok-heim"></i></button>
     </div>
     <button class="knopf zart" id="zurListe" style="margin-top:22px">Zurück zu den Abenteuern</button>
   </div>
@@ -337,27 +363,23 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div>Drache <span class="launebalken"><i id="wHP" style="width:100%;background:#e8385f"></i></span></div>
   </div>
   <div class="szene">
-    <svg id="wSvg" viewBox="0 0 1200 520" role="img" aria-label="Verschneiter Burghof: Ritter Carina auf ihrem Schimmel Nash und die Prinzessin kämpfen gegen einen großen grünen Drachen">
-      <defs>
-        <linearGradient id="wHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2350"/><stop offset="1" stop-color="#55679e"/></linearGradient>
-      </defs>
-      <rect width="1200" height="520" fill="url(#wHimmel)"/>
-      <g fill="#fff3c4"><circle cx="90" cy="40" r="2"/><circle cx="300" cy="70" r="1.5"/><circle cx="520" cy="30" r="2"/><circle cx="660" cy="90" r="1.5"/><circle cx="760" cy="40" r="2"/><circle cx="1150" cy="60" r="2"/><circle cx="420" cy="120" r="1.5"/><circle cx="1010" cy="130" r="1.5"/></g>
-      <circle cx="610" cy="80" r="34" fill="#fff3c4"/><circle cx="596" cy="70" r="30" fill="#24306a" opacity=".0"/>
-      <g id="wSchloss">
-        <rect x="0" y="170" width="250" height="300" fill="#8d93b3" stroke="#22183a" stroke-width="3"/>
-        <rect x="-10" y="110" width="90" height="360" fill="#9aa0c0" stroke="#22183a" stroke-width="3"/>
-        <path d="M-10 110v-20h18v20h18v-20h18v20h18v-20h18v20" fill="#9aa0c0" stroke="#22183a" stroke-width="3"/>
-        <path d="M0 170v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18" fill="#8d93b3" stroke="#22183a" stroke-width="3"/>
-        <path d="M-12 110L35 40L82 110Z" fill="#e8385f" stroke="#22183a" stroke-width="3"/>
-        <rect x="22" y="160" width="26" height="40" rx="13" fill="#ffd54a" stroke="#22183a" stroke-width="2"/>
-        <rect x="130" y="230" width="26" height="40" rx="13" fill="#ffd54a" stroke="#22183a" stroke-width="2"/><rect x="190" y="230" width="26" height="40" rx="13" fill="#ffd54a" stroke="#22183a" stroke-width="2"/>
-        <path d="M110 470v-80a35 35 0 0 1 70 0v80Z" fill="#5a3825" stroke="#22183a" stroke-width="3"/>
-        <path d="M-10 110h92M0 170h250" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <svg id="wSvg" viewBox="0 0 1200 520" role="img" aria-label="Rittersaal der düsteren Burg: Ritter Carina mit Pfeil und Bogen und die Prinzessin kämpfen gegen einen großen grünen Drachen">
+      <!-- Rittersaal der düsteren Burg -->
+      <rect width="1200" height="520" fill="#4a4266"/>
+      <g stroke="#3b3357" stroke-width="3" fill="none">
+        <path d="M0 70h1200M0 140h1200M0 210h1200M0 280h1200M0 350h1200M0 420h1200"/>
+        <path d="M60 0v70M220 0v70M380 0v70M540 0v70M700 0v70M860 0v70M1020 0v70M1180 0v70M140 70v70M300 70v70M460 70v70M620 70v70M780 70v70M940 70v70M1100 70v70M60 140v70M220 140v70M380 140v70M540 140v70M700 140v70M860 140v70M1020 140v70M1180 140v70M140 210v70M300 210v70M460 210v70M620 210v70M780 210v70M940 210v70M1100 210v70M60 280v70M220 280v70M380 280v70M540 280v70M700 280v70M860 280v70M1020 280v70M1180 280v70M140 350v70M300 350v70M460 350v70M620 350v70M780 350v70M940 350v70M1100 350v70"/>
       </g>
-      <g id="wBaum"><path d="M300 470l-46 0 30-40h-20l28-38h-16l24-34 24 34h-16l28 38h-20l30 40z" fill="#3d6b4f" stroke="#22183a" stroke-width="3" stroke-linejoin="round" transform="translate(0,0)"/></g>
-      <rect y="440" width="1200" height="80" fill="#eef3fb"/>
-      <path d="M0 440Q150 428 300 440T600 438T900 442T1200 436" fill="none" stroke="#c9d4ea" stroke-width="3"/>
+      <path d="M540 260V120a60 60 0 0 1 120 0v140Z" fill="#1b2350" stroke="#22183a" stroke-width="4"/><circle cx="625" cy="110" r="18" fill="#fff3c4"/><path d="M600 60v200M540 160h120" stroke="#22183a" stroke-width="5"/>
+      <g stroke="#22183a" stroke-width="3"><rect x="20" y="0" width="70" height="440" fill="#5a5078"/><rect x="420" y="0" width="60" height="440" fill="#5a5078"/></g>
+      <path d="M110 30h60v150l-30-22-30 22z" fill="#c22d3c" stroke="#22183a" stroke-width="3"/><path d="M140 70l12 22-12 22-12-22z" fill="#ffd54a"/>
+      <path d="M300 30h60v150l-30-22-30 22z" fill="#3d6b8f" stroke="#22183a" stroke-width="3"/><circle cx="330" cy="92" r="14" fill="#ffd54a"/>
+      <g id="wFackeln"><g transform="translate(240,170)"><rect x="-5" y="0" width="10" height="40" fill="#5a3825" stroke="#22183a" stroke-width="2"/><path class="flackern" d="M0-2q-14-16 0-36q14 20 0 36z" fill="#ffb300" stroke="#ff7a1a" stroke-width="2"/></g>
+        <g transform="translate(700,170)"><rect x="-5" y="0" width="10" height="40" fill="#5a3825" stroke="#22183a" stroke-width="2"/><path class="flackern" d="M0-2q-14-16 0-36q14 20 0 36z" fill="#ffb300" stroke="#ff7a1a" stroke-width="2"/></g></g>
+      <path d="M200 440V340a50 50 0 0 1 100 0v100Z" fill="#2b2450" stroke="#22183a" stroke-width="3"/>
+      <rect y="440" width="1200" height="80" fill="#7a7096"/>
+      <path d="M0 440h1200" stroke="#22183a" stroke-width="3"/><g stroke="#665c85" stroke-width="2"><path d="M100 440l-40 80M300 440l-20 80M500 440v80M700 440l20 80M900 440l40 80M1100 440l60 80M0 480h1200"/></g>
+      <ellipse cx="600" cy="478" rx="420" ry="22" fill="#8a2a3a" opacity=".55"/>
       <g id="wWM"></g>
       <g id="wNash"></g>
       <g id="wRitter"></g>
@@ -367,14 +389,14 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <g id="wGeschenke"></g>
       <g id="wKeramikFlug"></g>
       <g id="wScherben"></g>
-      <g id="wSchnee" fill="#fff"></g>
+      <g id="wSchnee" fill="#fff" style="display:none"></g>
       <g id="wBlasen"></g>
       <g id="wFx"></g>
     </svg>
     <div class="deckblatt" id="wStart">
       <div class="zettel">
         <h2>Die Flucht</h2>
-        <p>Ein Drache verstellt euch den Weg! Ritter Carina legt sich natürlich gleich mit ihm an. Du bist die Prinzessin und weißt, dass sie das alleine keinesfalls schaffen kann. Um ihr zu helfen, wirfst du sogar deine wunderschöne Keramik: Vasen, Teller, kleine Skulpturen. Wirf nicht, wenn er sich hinter seinem Flügel versteckt, und schieß seine Feuerbälle ab, bevor sie dich treffen. Und wenn die Keramik ausgeht? Dann bleibt ja noch der Stöckelschuh…</p>
+        <p>Ein Drache verstellt den beiden den Weg! Ritter Carina schießt mit Pfeil und Bogen. Die Prinzessin opfert ihre wunderschöne Keramik und wirft sie auf den Drachen: Vasen, Teller, kleine Skulpturen. Wirf nicht, wenn er sich hinter seinem Flügel versteckt, und schieß seine Feuerbälle ab, bevor sie dich treffen. Und wenn die Keramik ausgeht? Dann bleibt ja noch der Stöckelschuh…</p>
         <button class="knopf" id="wLos">Los geht's</button>
         <p class="klein" style="margin:10px 0 0">Werfen bzw. zuschlagen: aufs Bild tippen, Leertaste oder der Knopf unter dem Bild.</p>
       </div>
@@ -383,12 +405,53 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <div class="zettel">
         <h2 id="wEndtitel"></h2>
         <p id="wEndtext"></p>
-        <button class="knopf" id="wNochmal">Nochmal</button> <button class="knopf zart" data-ueber>Zu den Kapiteln</button>
+        <button class="knopf" id="wWeiter">Weiter zu Kapitel 5</button> <button class="knopf zart" id="wNochmal">Nochmal</button> <button class="knopf zart" data-ueber>Zu den Kapiteln</button>
       </div>
     </div>
   </div>
   <button class="knopf jetztknopf" id="wWerfen">Werfen!</button>
   <p class="hilfe">Am Handy am besten quer halten.</p>
+</section>
+
+<section data-v="heim">
+  <div class="szene">
+    <svg id="hSvg" viewBox="0 0 1200 520" role="img" aria-label="Abendstimmung vor der düsteren Burg: Ritter Carina und die Prinzessin kommen aus dem Tor, Carina hebt die Prinzessin auf Nash und gemeinsam reiten sie in den Sonnenuntergang">
+      <defs><linearGradient id="hHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b6fb8"/><stop offset=".55" stop-color="#f29b8a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>
+      <rect width="1200" height="520" fill="url(#hHimmel)"/>
+      <circle id="hSonne" cx="1040" cy="330" r="70" fill="#ffe07a" opacity=".95"/>
+      <g fill="#fff" opacity=".55"><ellipse cx="300" cy="90" rx="70" ry="14"/><ellipse cx="760" cy="60" rx="90" ry="16"/><ellipse cx="980" cy="150" rx="60" ry="12"/></g>
+      <path d="M0 400Q300 360 600 384T1200 380V520H0Z" fill="#7a9a5a"/>
+      <path d="M560 420Q800 392 1200 392" stroke="#e8c98a" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <!-- düstere Burg mit Tor -->
+      <g stroke="#22183a" stroke-width="3">
+        <rect x="40" y="170" width="340" height="300" fill="#4a4266"/>
+        <rect x="0" y="100" width="90" height="370" fill="#3b3357"/><rect x="330" y="100" width="90" height="370" fill="#3b3357"/>
+        <path d="M-6 100L45 30L96 100ZM324 100L375 30L426 100Z" fill="#22183a"/>
+        <path d="M90 170v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18h20v-18h20v18" fill="#4a4266"/>
+        <rect x="30" y="150" width="22" height="34" rx="11" fill="#ffd54a"/><rect x="360" y="150" width="22" height="34" rx="11" fill="#ffd54a"/>
+        <path d="M160 470V330a70 70 0 0 1 140 0v140Z" fill="#1b1430"/>
+      </g>
+      <path d="M160 470V330a70 70 0 0 1 140 0" fill="none" stroke="#6b6390" stroke-width="10"/>
+      <rect y="466" width="1200" height="60" fill="#6a8a4a"/>
+      <g id="hPferd1"></g><g id="hPferd2"></g><g id="hPferd3"></g>
+      <g id="hPrinz"></g><g id="hCarina"></g>
+      <rect id="hDaemmerung" width="1200" height="520" fill="#3b2a5a" opacity="0" pointer-events="none"/>
+      <text id="hEndeText" x="600" y="200" text-anchor="middle" font-family="Caveat,cursive" font-size="110" fill="#fff3c4" stroke="#22183a" stroke-width="2" opacity="0">Ende</text>
+      <g id="hFx"></g>
+      <g id="hBlasen"></g>
+    </svg>
+    <div class="deckblatt" id="hStart">
+      <div class="zettel">
+        <h2>Der Heimweg</h2>
+        <p>Der Drache ist besiegt, die Prinzessin ist frei. Jetzt aber nichts wie nach Hause!</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="hEnde" hidden style="background:transparent;align-items:flex-end">
+      <div class="zettel" style="padding:12px 18px">
+        <button class="knopf" id="hNochmal">Nochmal ansehen</button> <button class="knopf zart" data-ueber>Zu den Kapiteln</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -432,7 +495,8 @@ const WASNUN_VERLOREN = "Die Prinzessin dreht sich auf die andere Seite und schn
 const DRACHE_KERAMIK = 30;       // so viele Stücke hat die Prinzessin
 const DRACHE_TREFFER = 4;        // Schaden pro Keramik-Treffer (der Drache hat 100)
 const DRACHE_PFEIL = 3;          // Schaden pro Pfeil von Carina (vom Pferd aus)
-const DRACHE_PFEIL_TAKT = 2.2;   // alle so viele Sekunden schießt Carina einen Pfeil
+const DRACHE_RITTER_PFEIL_NACH = 0.25;   // Carina schießt so viele Sekunden nach jedem Wurf der Prinzessin
+const DRACHE_RITTER_SCHWERT_NACH = 0.5;  // und schlägt so viele Sekunden nach jedem Schuhschlag zu
 const DRACHE_SCHWERT = 3;        // Schaden pro Schwerthieb (zu Fuß, wenn die Pfeile alle sind)
 const DRACHE_SCHUH = 3;          // Schaden pro Schlag mit dem Stöckelschuh
 const DRACHE_SCHUH_AB = 20;      // ab so wenig Drachen-Kraft (oder ohne Keramik) gehen Keramik UND Pfeile aus: Schuh und Schwert
@@ -441,6 +505,11 @@ const DRACHE_PRINZESSIN = ["Die war eh nicht so schön!", "Meine beste Vase!", "
 const DRACHE_SCHUH_SAGT = ["Nimm das!", "Mit Absatz!", "Für meine Vasen!", "Das war Handarbeit!"];
 const DRACHE_SAGT = ["Grrraaah!", "Meine Schuppen!", "Aua, mein Schwanz!", "Wer wirft hier mit Geschirr?!"];
 const DRACHE_SIEG = "Uuuargh… ich geb auf…";
+// Kapitel 5: Der Heimweg (kleiner Film)
+const HEIM_CARINA1 = "Da ist ja mein tapferes Pferd!";
+const HEIM_PRINZESSIN1 = "Tapfer? Sie zittert ja!";
+const HEIM_CARINA2 = "Darf ich bitten, Prinzessin?";
+const HEIM_PRINZESSIN2 = "Mein Ritter!";
 // ================= ENDE ANPASSEN =================
 
 const NS = "http://www.w3.org/2000/svg";
@@ -480,11 +549,15 @@ function effekt(ebene, x, y, text, farbe) {
   setTimeout(() => t.remove(), 1700);
 }
 
-function figurPrinzessin(p) {
+function figurPrinzessin(p, ohneRock = false) {
   // die Freundin als Prinzessin: Krone, rosa Kleid, Brille; rechter Arm wirft (Gruppe wArm)
-  return '<rect x="-20" y="-110" width="8" height="46" rx="4" fill="#f2a7c3"' + S + '/>' +
-    '<path d="M-13-72Q-15-92-13-112Q0-119 13-112Q15-92 13-72L32-2Q0 5-32-2Z" fill="#f2a7c3"' + S + '/>' +
-    '<path d="M-13-72H13M-26-14Q0-8 26-14" stroke="#e8879f" stroke-width="3" fill="none"/>' +
+  // Seitenansicht (Blick nach rechts): ein Arm vorne, Brust vorne, Rücken hinten
+  return '' +
+    // tailliertes Kleid im Profil: kleine Brust vorne, schmale Taille, ausgestellter Rock
+    // ohneRock: nur der Oberkörper bis zur Taille (z. B. wenn sie unter der Decke liegt)
+    '<path d="M-6-112Q-1-114 4-112C7-110 10-108 11-105C15.5-104 16-97 12-94C10-92 9-88 8-82' + (ohneRock ? 'L8-74L-8-74' : 'L8-78L32-2Q0 5-32-2L-8-78') + 'L-8-82C-10-92-9-104-6-112Z" fill="#f2a7c3"' + S + '/>' +
+    '<path d="M-8-80H8" stroke="#e8879f" stroke-width="4"/><path d="M9-95q3 1 5 0" stroke="#e8879f" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+    (ohneRock ? '' : '<path d="M-26-14Q0-8 26-14" stroke="#e8879f" stroke-width="3" fill="none"/>') +
     '<rect x="-4" y="-122" width="8" height="10" fill="#f2c9a5"/>' +
     '<circle cy="-132" r="13" fill="#f2c9a5"' + S + '/>' +
     '<path d="M-14-128Q-16-147 0-147Q14-147 13-135Q8-140 2-140Q-7-140-10-134Q-11-128-14-125Z" fill="#5a3825"' + S + '/>' +
@@ -784,11 +857,11 @@ const WEG = (() => {
     if (ok) {
       markiere("weg");
       $("gEndtitel").textContent = "Die düstere Burg!";
-      $("gEndtext").textContent = "Nach " + Math.round(zeit) + " Sekunden Ritt" + (WEG_NERVEN - nerven === 1 ? " und einem Schreckmoment" : nerven < WEG_NERVEN ? " und " + (WEG_NERVEN - nerven) + " Schreckmomenten" : ", ganz ohne Schreckmoment") + " liegt sie vor ihnen: die düstere Burg. Nash zittert. Carina ein kleines bisschen auch.";
+      $("gEndtext").textContent = "Nach " + Math.round(zeit) + " Sekunden Ritt" + (WEG_NERVEN - nerven === 1 ? " und einem Schreckmoment" : nerven < WEG_NERVEN ? " und " + (WEG_NERVEN - nerven) + " Schreckmomenten" : ", ganz ohne Schreckmoment") + " liegt sie vor ihnen: die düstere Burg. Nash zittert. Ritter Carina ein kleines bisschen auch.";
       $("gWeiter").hidden = false; $("gEnde").hidden = false; $("gWeiter").focus();
     } else {
       $("gEndtitel").textContent = "Nash streikt!";
-      $("gEndtext").textContent = "Nash hat sich so oft erschreckt, dass er keinen Schritt mehr weitergeht. Ein bisschen gut zureden, und dann nochmal?";
+      $("gEndtext").textContent = "Nash hat sich so oft erschreckt, dass sie keinen Schritt mehr weitergeht. Ein bisschen gut zureden, und dann nochmal?";
       $("gWeiter").hidden = true; $("gEnde").hidden = false; $("gNochmal").focus();
     }
   }
@@ -1083,7 +1156,7 @@ const SUCHE = (() => {
 const KUSS = (() => {
   const BODEN_K = 470, CX0 = 430, SK = 1.4;
   let modus, akt, aT, cx, cBlick, lehnen, armW, wach, prinzX, raus, t, blasen, zzzT, schritt, versuche, fortschritt, gesicht, gesichtT, reagiert;
-  $("kLiegend").innerHTML = '<g transform="translate(795,342) scale(' + SK + ') rotate(-90)">' + figurPrinzessin("kl") +
+  $("kLiegend").innerHTML = '<g transform="translate(795,342) scale(' + SK + ') rotate(-90)">' + figurPrinzessin("kl", true) +
     '<g id="kAugen"><circle cx="6" cy="-134" r="2.9" fill="#f2c9a5"/><path d="M3-133.5q3 2.5 6 0" stroke="#22183a" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>' +
     '<g id="kMurr" opacity="0"><rect x="3" y="-129" width="11" height="6" fill="#f2c9a5"/><path d="M5-124.5q3.5-3 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M3-139l5 2" stroke="#22183a" stroke-width="1.6" stroke-linecap="round"/></g>' +
     '<g id="kLaecheln" opacity="0"><rect x="3" y="-129" width="11" height="6" fill="#f2c9a5"/><path d="M4-127q4.5 4.5 9 0" stroke="#22183a" stroke-width="2.2" fill="#fff" stroke-linecap="round"/><circle cx="10" cy="-128" r="3" fill="#f2a7c3" opacity=".7"/></g></g>';
@@ -1228,15 +1301,16 @@ const KUSS = (() => {
 
 // =============== Abenteuer 3: Die Flucht ===============
 const S6 = (() => {
-  const RX0 = 420, FX_KAMPF = 850, WX = 960, BODEN_W = 470, PX0 = 150, PX_SCHUH = 785;
+  const RX0 = 380, FX_KAMPF = 850, WX = 960, BODEN_W = 470, PX0 = 150, PX_SCHUH = 785;
   const HAND = {x: 162, y: 380}, ZIEL = {x: 812, y: 212}, MAUL = {x: 762, y: 222};
   let pfeile, modus, zeit, hp, keramik, kuehl, betaeubt, wurfT, fluege, feuer, scherben, schild, schildZiel, schildT, feuerT, ritter, endZeit, schnee, t, blasen, schuh, px, schlagT;
   $("wPrinz").innerHTML = figurPrinzessin("w");
   const koecher = (id, x, y, pfeile) => '<g transform="translate(' + x + ',' + y + ') rotate(-25)">' +
     Array.from({length: pfeile}, (_, i) => '<g id="' + id + i + '"><path d="M' + (-5 + i * 2.5) + '-26v-16" stroke="#8b5a2b" stroke-width="2"/><path d="M' + (-5 + i * 2.5) + '-42l-3-6M' + (-5 + i * 2.5) + '-42l3-6" stroke="#e8385f" stroke-width="2.5" stroke-linecap="round"/></g>').join("") +
     '<rect x="-8" y="-28" width="16" height="48" rx="4" fill="#8b5a2b"' + S + '/><path d="M-8-18h16M-8 10h16" stroke="#5a3825" stroke-width="2.5"/></g>';
-  $("wRitter").innerHTML = koecher("wKP", -20, -118, 5) + figurRitter("w") +
-    '<g id="wBogen">' +
+  // Carina zu Fuß mit Pfeil und Bogen
+  $("wRitter").innerHTML = koecher("wKP", -16, -90, 5) + figurCarinaStehend("wb") +
+    '<g id="wBogen" transform="translate(0,28)">' +
       '<rect x="2" y="-140" width="38" height="8" rx="4" fill="#c9cdd6"' + S + '/>' +
       '<path id="wSehne" d="M30-178L14-136L30-94" stroke="#fff" stroke-width="1.8" fill="none"/>' +
       '<path d="M30-178Q54-136 30-94" stroke="#8b5a2b" stroke-width="5" fill="none" stroke-linecap="round"/>' +
@@ -1244,8 +1318,7 @@ const S6 = (() => {
       '<circle cx="41" cy="-136" r="4.5" fill="#f2c9a5"' + S + '/>' +
       '<path id="wZugArm" d="M-2-132L14-136" stroke="#22183a" stroke-width="10" stroke-linecap="round"/><path id="wZugArm2" d="M-2-132L14-136" stroke="#c9cdd6" stroke-width="6" stroke-linecap="round"/>' +
       '<circle id="wZugHand" cx="14" cy="-136" r="4.5" fill="#f2c9a5"' + S + '/></g>';
-  $("wSchwert").setAttribute("opacity", 0);
-  $("wNash").innerHTML = figurRitter("wn", false) + '<path d="M60-140q-4 8 0 11q4-3 0-11z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/>';
+  $("wbCArm").setAttribute("opacity", 0);
   $("wFuss").innerHTML = koecher("wKL", -16, -90, 0) + figurCarinaStehend("wf");
   $("wfCArm").insertAdjacentHTML("afterbegin", SCHWERT_IN_HAND);
   const PFEIL = '<path d="M-26 0h46" stroke="#8b5a2b" stroke-width="3"/><path d="M18-5l12 5-12 5z" fill="#c9cdd6" stroke="#22183a" stroke-width="1.5"/><path d="M-26 0l-7-6M-26 0l-7 6M-20 0l-7-6M-20 0l-7 6" stroke="#e8385f" stroke-width="2.5"/>';
@@ -1259,7 +1332,7 @@ const S6 = (() => {
     (fluege || []).forEach(f => f.el.remove()); (feuer || []).forEach(g => g.el.remove()); (pfeile || []).forEach(g => g.el.remove()); pfeile = []; (scherben || []).forEach(g => g.el.remove());
     modus = "start"; zeit = 0; hp = 100; keramik = DRACHE_KERAMIK; kuehl = 0; betaeubt = 0; wurfT = 9; endZeit = 0; schuh = false; px = PX0; schlagT = -1;
     fluege = []; feuer = []; scherben = []; schild = 0; schildZiel = 0; schildT = 3; feuerT = 3.5;
-    ritter = {fx: RX0, phase: "warten", t: 1.5, st: 0, schwung: 0, getroffen: false, lauf: 0, bogen: 0};
+    ritter = {fx: RX0, phase: "warten", t: 1.5, st: 0, schwung: 0, getroffen: false, lauf: 0, bogen: 0, schussT: -1, hiebT: -1};
     blasen = {p: {text: "", rest: 0}, r: {text: "", rest: 0}, w: {text: "", rest: 0}};
     $("wFx").innerHTML = ""; $("wWerfen").textContent = "Werfen!"; $("wSchuh").setAttribute("opacity", 0);
     $("wDTot").setAttribute("opacity", 0); $("wDAuge").setAttribute("opacity", 1);
@@ -1277,10 +1350,12 @@ const S6 = (() => {
     if (schuh) {
       if (px > PX_SCHUH + 2) return;          // erst hinlaufen
       kuehl = 0.4; wurfT = 0; schlagT = 0.16;  // Treffer kurz nach dem Ausholen
+      if (ritter.fx >= FX_KAMPF) ritter.hiebT = DRACHE_RITTER_SCHWERT_NACH;  // Carina schlägt kurz danach zu
       return;
     }
     if (keramik <= 0) return;
     keramik--; kuehl = 0.4; wurfT = 0;
+    ritter.schussT = DRACHE_RITTER_PFEIL_NACH;  // Carina schießt kurz danach (Bogen spannen)
     const el = document.createElementNS(NS, "g"); el.innerHTML = zufall(KERAMIK);
     $("wKeramikFlug").appendChild(el);
     fluege.push({el, f: 0, zy: ZIEL.y + (Math.random() - 0.5) * 70, dreh: (Math.random() < 0.5 ? -1 : 1) * (400 + Math.random() * 300)});
@@ -1304,7 +1379,7 @@ const S6 = (() => {
   function schiessen() {
     ritter.bogen = 0.35;
     const el = document.createElementNS(NS, "g"); el.innerHTML = PFEIL; $("wPfeile").appendChild(el);
-    pfeile.push({el, f: 0, sx: RX0 + 64, sy: BODEN_W - 136, zx: 860, zy: 280 + Math.random() * 70});
+    pfeile.push({el, f: 0, sx: RX0 + 51, sy: BODEN_W - 86, zx: 860, zy: 280 + Math.random() * 70});
     if (Math.random() < 0.3) blasen.r = {text: zufall(DRACHE_CARINA), rest: 1.4};
   }
   function zumSchuh(grund) {
@@ -1336,20 +1411,20 @@ const S6 = (() => {
       const r = ritter;
       r.bogen = Math.max(0, r.bogen - dt);
       if (!schuh) {
-        r.t -= dt;
-        if (r.t <= 0) { r.t = DRACHE_PFEIL_TAKT * (0.8 + Math.random() * 0.5); schiessen(); }
+        if (r.schussT >= 0) { r.schussT -= dt; if (r.schussT < 0) schiessen(); }
       } else if (r.fx < FX_KAMPF) {
         r.fx = Math.min(FX_KAMPF, r.fx + 260 * dt); r.lauf += dt * 14;
       } else {
         r.lauf = 0;
-        if (r.phase === "warten") { r.t -= dt; if (r.t <= 0) { r.phase = "schlag"; r.st = 0; r.getroffen = false; } }
+        if (r.hiebT >= 0) { r.hiebT -= dt; if (r.hiebT < 0 && r.phase === "warten") { r.phase = "schlag"; r.st = 0; r.getroffen = false; } }
+        if (r.phase === "warten") {}
         else {
           r.st += dt; r.schwung = Math.sin(Math.min(1, r.st / 0.35) * Math.PI);
           if (!r.getroffen && r.st > 0.18) {
             r.getroffen = true;
             if (schild > 0.6) effekt("wFx", 905, 320, "Klong!"); else { schaden(DRACHE_SCHWERT); effekt("wFx", 910, 330, "Zack!", "#e8385f"); }
           }
-          if (r.st > 0.4) { r.phase = "warten"; r.schwung = 0; r.t = 1.1 + Math.random() * 0.8; }
+          if (r.st > 0.4) { r.phase = "warten"; r.schwung = 0; }
         }
       }
       // Pfeile im Flug
@@ -1419,7 +1494,7 @@ const S6 = (() => {
         modus = "ende"; markiere("flucht");
         $("wEndtitel").textContent = "Der Drache ist besiegt!";
         $("wEndtext").textContent = "Ritter Carina und die Prinzessin haben den Drachen besiegt, nach " + Math.round(zeit) + " Sekunden: mit Pfeil und Bogen, Keramik, Schwert und am Ende sogar mit dem Stöckelschuh. Der Weg ist frei!";
-        $("wEnde").hidden = false; $("wNochmal").focus();
+        $("wEnde").hidden = false; $("wWeiter").focus();
       }
     }
     // ---- Zeichnen ----
@@ -1429,12 +1504,11 @@ const S6 = (() => {
     $("wWM").setAttribute("transform", dT);
     $("wFluegel").setAttribute("transform", "translate(-10,-190) rotate(" + (-105 * schild + Math.sin(t * 3) * 4).toFixed(1) + ")");
     $("wDFlamme").setAttribute("opacity", feuer.some(g => g.f < 0.2) ? 1 : 0);
-    // Ritter: auf Nash mit Bogen, oder zu Fuß mit Schwert
+    // Ritter zu Fuß: erst mit Bogen, dann mit Schwert
     const r = ritter, lauf = r.lauf ? Math.sin(r.lauf) : 0, zuFuss = schuh;
     $("wRitter").setAttribute("opacity", zuFuss ? 0 : 1);
-    $("wNash").setAttribute("opacity", zuFuss ? 1 : 0);
     $("wFuss").setAttribute("opacity", zuFuss ? 1 : 0);
-    $("wRitter").setAttribute("transform", "translate(" + RX0 + "," + (BODEN_W - Math.abs(Math.sin(t * 2.5)) * 2).toFixed(1) + ")");
+    $("wRitter").setAttribute("transform", "translate(" + RX0 + "," + BODEN_W + ") scale(0.8)");
     // gespannt mit eingelegtem Pfeil; kurz nach dem Schuss Sehne locker und kein Pfeil
     const sx = r.bogen > 0 ? 30 : 14;
     $("wSehne").setAttribute("d", "M30-178L" + sx + "-136L30-94");
@@ -1444,7 +1518,6 @@ const S6 = (() => {
     // Köcher leert sich zusammen mit der Keramik
     const imKoecher = schuh ? 0 : Math.ceil(5 * keramik / DRACHE_KERAMIK);
     for (let i = 0; i < 5; i++) $("wKP" + i).setAttribute("opacity", i < imKoecher ? 1 : 0);
-    $("wNash").setAttribute("transform", "translate(" + (RX0 + Math.sin(t * 50) * 1.2).toFixed(1) + "," + BODEN_W + ")");
     $("wFuss").setAttribute("transform", "translate(" + r.fx.toFixed(1) + "," + (BODEN_W - Math.abs(lauf) * 5).toFixed(1) + ") scale(0.8)");
     $("wfCArm").setAttribute("transform", "rotate(" + (r.fx < FX_KAMPF ? -40 : -150 + r.schwung * 105).toFixed(1) + ",0,-108)");
     for (const q of pfeile) q.el.setAttribute("transform", "translate(" + q.x.toFixed(1) + "," + q.y.toFixed(1) + ") rotate(" + (Math.atan2(q.zy - q.sy - 40 * Math.PI * Math.cos(Math.PI * q.f), q.zx - q.sx) * 180 / Math.PI).toFixed(0) + ")");
@@ -1464,13 +1537,14 @@ const S6 = (() => {
     }
     schnee.forEach((f, i) => { f.y += f.v * dt; if (f.y > 525) f.y = -5; $("wF" + i).setAttribute("cx", (f.x + Math.sin(t + i) * 8).toFixed(1)); $("wF" + i).setAttribute("cy", f.y.toFixed(1)); });
     zeichneBlase("wBP", blasen.p, px + 10, 330, dt);
-    zeichneBlase("wBR", blasen.r, schuh ? ritter.fx : RX0, schuh ? 360 : 236, dt);
+    zeichneBlase("wBR", blasen.r, schuh ? ritter.fx : RX0, 360, dt);
     zeichneBlase("wBW", blasen.w, 790, 150, dt, 560, 1190, 900);
   }
   $("wSvg").addEventListener("pointerdown", werfen);
   $("wWerfen").addEventListener("click", werfen);
   $("wLos").addEventListener("click", start);
   $("wNochmal").addEventListener("click", start);
+  $("wWeiter").addEventListener("click", () => zeige("heim"));
   function taste(e, an) {
     if (e.key !== " " && e.key !== "Enter") return false;
     if (an && !e.repeat) werfen();
@@ -1481,6 +1555,99 @@ const S6 = (() => {
 
 
 
+
+// =============== Kapitel 5: Der Heimweg (kleiner Film) ===============
+const HEIM = (() => {
+  const B = 470, NX = 660, TORX = 230;
+  let t, laeuft, blasen, warte;
+  // Nash allein, Nash mit Prinzessin, Nash mit beiden
+  const nashAngst = '<g id="hAngst"><path d="M60-140q-4 8 0 11q4-3 0-11z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/><path d="M52-128q-3 6 0 8q3-2 0-8z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/></g>';
+  // sitzende Prinzessin (vor Carina), Rock hängt seitlich am Pferd herunter
+  const sitzend = p => '<g transform="translate(24,-20) scale(0.9)">' +
+    '<path d="M-10-80L12-80Q26-50 22-20Q0-12-20-20Q-22-50-10-80Z" fill="#f2a7c3"' + S + '/><path d="M-18-24Q0-18 20-24" stroke="#e8879f" stroke-width="3" fill="none"/>' +
+    figurPrinzessin(p, true) + '</g>';
+  $("hPferd1").innerHTML = figurRitter("h1", false) + nashAngst;
+  $("hPferd2").innerHTML = figurRitter("h2", false) + sitzend("hs2");
+  $("hPferd3").innerHTML = figurRitter("h3", true) + sitzend("hs3");
+  $("h3Schwert").setAttribute("opacity", 0);
+  $("hCarina").innerHTML = figurCarinaStehend("hc");
+  $("hPrinz").innerHTML = figurPrinzessin("hp");
+  $("hBlasen").innerHTML = blaseHTML("hBC") + blaseHTML("hBP") + blaseHTML("hBN");
+  const sag = (wer, text, dauer) => { blasen[wer] = {text, rest: dauer}; };
+  // Drehbuch: [Zeitpunkt, Aktion]
+  const SZENEN = [
+    [0.6, () => sag("n", "Ist der Drache weg?", 2)],
+    [3.0, () => sag("c", HEIM_CARINA1, 2.2)],
+    [5.4, () => sag("p", HEIM_PRINZESSIN1, 1.8)],
+    [7.6, () => sag("c", HEIM_CARINA2, 1.8)],
+    [10.6, () => sag("p", HEIM_PRINZESSIN2, 2.2)]
+  ];
+  let naechste;
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  const glatt = x => x * x * (3 - 2 * x);
+  function reset() {
+    t = 0; laeuft = false; naechste = 0; warte = 3;
+    blasen = {c: {text: "", rest: 0}, p: {text: "", rest: 0}, n: {text: "", rest: 0}};
+    $("hFx").innerHTML = "";
+    zeichne(0);
+    $("hStart").hidden = false; $("hEnde").hidden = true; $("hEndeText").setAttribute("opacity", 0);
+  }
+  function start() { reset(); $("hStart").hidden = true; laeuft = true; warte = 0; }
+  function tick(dt) {
+    if (!laeuft) { if (warte > 0) { warte -= dt; if (warte <= 0) start(); } return; }
+    t += dt;
+    while (naechste < SZENEN.length && t >= SZENEN[naechste][0]) SZENEN[naechste++][1]();
+    if (t > 9.4 && t - dt <= 9.4) for (let i = 0; i < 5; i++) setTimeout(() => effekt("hFx", NX + 10 + (Math.random() - 0.5) * 60, 260, "♥", "#e8385f"), i * 180);
+    if (t > 21) { laeuft = false; markiere("heim"); $("hEnde").hidden = false; $("hNochmal").focus(); }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    // 1) Carina und Prinzessin kommen aus dem Tor (0–3 s)
+    const raus = glatt(ein(0.3, 3, t));
+    const cx = TORX + (NX - 120 - TORX) * raus, px = TORX - 50 + (NX - 190 - TORX + 50) * raus;
+    const gehen = t > 0.3 && t < 3 ? Math.abs(Math.sin(t * 10)) * 4 : 0;
+    // 2) Carina hebt die Prinzessin aufs Pferd (5.4–7 s)
+    const heben = glatt(ein(5.6, 7, t));
+    const sitztP = t >= 7;
+    const hx = px + (NX + 22 - px) * heben, hy = B - Math.sin(heben * Math.PI) * 40 - heben * 98;
+    // Carina geht zur Prinzessin, hebt, dann schwingt sie sich hinauf (8.4–9.4 s)
+    // beim Heben geht Carina mit der Prinzessin mit bis ans Pferd
+    const cx2 = t < 4.6 ? cx : t < 5.6 ? cx + (px - 30 - cx) * glatt(ein(4.6, 5.4, t)) : (px - 30) + (NX - 70 - (px - 30)) * heben;
+    const sprung = glatt(ein(8.4, 9.4, t));
+    const sitztC = t >= 9.4;
+    const ccx = cx2 + (NX - 6 - cx2) * sprung, ccy = B - Math.sin(sprung * Math.PI) * 70 - sprung * 26;
+    // 3) Ritt in den Sonnenuntergang (11–19 s)
+    const ritt = ein(11.5, 19.5, t), weit = glatt(ritt);
+    const rx = NX + (1040 - NX) * weit, ry = B - (B - 392) * weit, rs = 1 - 0.78 * weit;
+    const galopp = ritt > 0 && ritt < 1 ? Math.sin(t * 16) : 0;
+    // Pferde-Gruppen
+    $("hPferd1").setAttribute("opacity", !sitztP ? 1 : 0);
+    $("hPferd2").setAttribute("opacity", sitztP && !sitztC ? 1 : 0);
+    $("hPferd3").setAttribute("opacity", sitztC ? 1 : 0);
+    const zittern = t < 9.4 ? Math.sin(t * 50) * 1.3 : 0;
+    $("hPferd1").setAttribute("transform", "translate(" + (NX + zittern).toFixed(1) + "," + B + ")");
+    $("hPferd2").setAttribute("transform", "translate(" + (NX + zittern).toFixed(1) + "," + B + ")");
+    $("hPferd3").setAttribute("transform", "translate(" + rx.toFixed(1) + "," + (ry - Math.abs(galopp) * 6 * rs).toFixed(1) + ") scale(" + rs.toFixed(3) + ")");
+    for (const n of ["h3P1", "h3P3"]) $(n).setAttribute("transform", "rotate(" + (galopp * 24).toFixed(1) + "," + (n === "h3P1" ? -40 : 30) + ",-56)");
+    for (const n of ["h3P2", "h3P4"]) $(n).setAttribute("transform", "rotate(" + (-galopp * 24).toFixed(1) + "," + (n === "h3P2" ? -24 : 46) + ",-56)");
+    // Figuren zu Fuß
+    $("hPrinz").setAttribute("opacity", sitztP ? 0 : 1);
+    $("hPrinz").setAttribute("transform", "translate(" + hx.toFixed(1) + "," + (hy - (raus < 1 ? gehen : 0)).toFixed(1) + ") scale(0.8)");
+    $("hCarina").setAttribute("opacity", sitztC ? 0 : 1);
+    $("hCarina").setAttribute("transform", "translate(" + ccx.toFixed(1) + "," + (ccy - gehen).toFixed(1) + ") scale(0.8)");
+    $("hcCArm").setAttribute("transform", "rotate(" + (heben > 0 && heben < 1 ? -150 : 0) + ",0,-108)");
+    // Himmel wird abendlicher, Sonne sinkt
+    $("hSonne").setAttribute("cy", (330 + 60 * ein(8, 21, t)).toFixed(1));
+    $("hDaemmerung").setAttribute("opacity", (0.45 * ein(10, 21, t)).toFixed(2));
+    $("hEndeText").setAttribute("opacity", ein(18.5, 20.5, t).toFixed(2));
+    // Sprechblasen
+    zeichneBlase("hBN", blasen.n, NX + 80, B - 140, dt);
+    zeichneBlase("hBC", blasen.c, sitztC ? rx : ccx, (sitztC ? ry - 175 * rs : ccy - 125), dt);
+    zeichneBlase("hBP", blasen.p, sitztP ? (sitztC ? rx + 20 : NX + 22) : hx, sitztP ? B - 150 : hy - 125, dt);
+  }
+  $("hNochmal").addEventListener("click", start);
+  return {reset, tick, taste() { return false; }};
+})();
 
 // =============== Startbild: Carina und Nash ===============
 $("tCarina").innerHTML = figurCarinaStehend("t");
@@ -1519,6 +1686,11 @@ $("mSaenger").innerHTML = '<g transform="translate(350,268) scale(-1,1)">' +
   '<path d="M-8-74Q-12-96 6-98Q26-96 22-76Q16-58 6-58Q-6-58-8-74Z" fill="#c98d5a"' + S + '/><circle cx="7" cy="-80" r="5" fill="#5a3825"/>' +
   '<rect x="-14" y="-108" width="8" height="34" rx="4" fill="#4f8a4f"' + S + ' transform="rotate(-30,-10,-106)"/>' +
   '<rect x="10" y="-108" width="8" height="30" rx="4" fill="#4f8a4f"' + S + ' transform="rotate(-70,14,-106)"/></g>';
+// =============== Bild auf dem Abenteuer-Knopf ===============
+$("aReiter").innerHTML = '<g transform="translate(230,248) scale(0.6)">' + figurRitter("a") + '</g>';
+$("aP1").setAttribute("transform", "rotate(25,-40,-56)"); $("aP3").setAttribute("transform", "rotate(25,30,-56)");
+$("aP2").setAttribute("transform", "rotate(-20,-24,-56)"); $("aP4").setAttribute("transform", "rotate(-20,46,-56)");
+$("aSchwert").setAttribute("transform", "rotate(-30,6,-136)");
 // =============== Bild: unterwegs auf Nash ===============
 $("rReiter").innerHTML = '<g transform="translate(150,262) scale(0.62)">' + figurRitter("r") + '</g>';
 $("rP1").setAttribute("transform", "rotate(25,-40,-56)"); $("rP3").setAttribute("transform", "rotate(25,30,-56)");
@@ -1526,15 +1698,13 @@ $("rP2").setAttribute("transform", "rotate(-20,-24,-56)"); $("rP4").setAttribute
 $("rSchwert").setAttribute("transform", "rotate(-30,6,-136)");
 
 // =============== Seiten und Hauptschleife ===============
-const TITEL = {weg: ["Auf dem Weg", 1], suche: ["Die düstere Burg", 2], kuss: ["Ein tiefer Schlaf", 3], flucht: ["Die Flucht", 4]};
-const SPIELE = {weg: WEG, suche: SUCHE, kuss: KUSS, flucht: S6};
+const TITEL = {weg: ["Auf dem Weg", 1], suche: ["Die düstere Burg", 2], kuss: ["Ein tiefer Schlaf", 3], flucht: ["Die Flucht", 4], heim: ["Der Heimweg", 5]};
+const SPIELE = {weg: WEG, suche: SUCHE, kuss: KUSS, flucht: S6, heim: HEIM};
 const SPEICHER = "ritter-abenteuer-v1";
 let geschafft = {};
 try { geschafft = JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) {}
 function haekchen() {
   for (const k in TITEL) $("ok-" + k).textContent = geschafft[k] ? "✓ geschafft" : "";
-  const n = Object.keys(TITEL).filter(k => geschafft[k]).length;
-  $("okGesamt").textContent = n ? "✓ " + n + " von 4 Kapiteln geschafft" : "";
 }
 function markiere(k) { geschafft[k] = true; try { localStorage.setItem(SPEICHER, JSON.stringify(geschafft)); } catch (e) {} haekchen(); }
 let aktiv = "titel", letzte = 0;
@@ -1544,7 +1714,7 @@ function zeige(name) {
   $("kopf").hidden = !TITEL[name];
   if (TITEL[name]) {
     $("kopfTitel").textContent = TITEL[name][0];
-    $("kopfUnter").textContent = "Ritter Carina und die Prinzessin · Kapitel " + TITEL[name][1] + " von 4";
+    $("kopfUnter").textContent = "Ritter Carina und die Prinzessin · Kapitel " + TITEL[name][1] + " von 5";
     SPIELE[name].reset();
   }
   scrollTo({top: 0});
@@ -1578,7 +1748,7 @@ function schleife(t) {
   requestAnimationFrame(schleife);
 }
 haekchen();
-WEG.reset(); SUCHE.reset(); KUSS.reset(); S6.reset();
+WEG.reset(); SUCHE.reset(); KUSS.reset(); S6.reset(); HEIM.reset();
 $("sMax").textContent = SUCHE_DAUER;
 requestAnimationFrame(schleife);
 }
