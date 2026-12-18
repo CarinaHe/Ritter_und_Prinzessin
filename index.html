@@ -502,16 +502,16 @@ const DRACHE_FEUER_SCHADEN = 25; // so viel Kraft kostet Carina ein Feuerball (s
 const DRACHE_VERLOREN = "Nachdem die Prinzessin Ritter Carina mit Streicheleinheiten und Küssen wiederbelebt hat, kannst du es nochmal versuchen.";
 const DRACHE_SCHWERT = 4;        // Schaden pro Schwerthieb
 const DRACHE_SCHWERT_AB = 20;    // ab so wenig Drachen-Kraft (oder wenn die Pfeile alle sind) kommt das Schwert
-const DRACHE_CARINA = ["Für die Prinzessin!", "Nimm das, Drache!", "Ich mach das schon!"];
+const DRACHE_CARINA = ["Für meine Prinzessin!", "Ich beschütze dich!", "Nimm das, Drache!"];
 const DRACHE_SAGT = ["Grrraaah!", "Meine Schuppen!", "Aua, mein Schwanz!", "Wer schießt hier?!"];
 const DRACHE_SIEG = "Aaarrgghhh…";
 // liebe, hilfreiche Ratschläge der Prinzessin
-const DRACHE_RAT = ["Du machst das super!", "Ziel auf den Bauch, da ist er weich!", "Ich glaub an dich, Carina!", "Ganz ruhig, du schaffst das!", "Weiter so, mein Ritter!", "Er wird schon müde!", "Atme durch und ziel in Ruhe."];
+const DRACHE_RAT = ["Du machst das super!", "Ziel auf den Bauch, da ist er weich!", "Ich glaub an dich, mein Ritter!", "Ganz ruhig, du schaffst das!", "Weiter so, mein Ritter!", "Er wird schon müde!", "Atme durch und ziel in Ruhe."];
 const DRACHE_RAT_FLUEGEL = ["Warte kurz, er versteckt sich hinter dem Flügel.", "Jetzt lieber nicht, der Flügel ist oben.", "Geduld, gleich kommt er wieder raus."];
 const DRACHE_RAT_JETZT = ["Jetzt! Der Flügel ist weg!", "Jetzt hast du freie Bahn!", "Los, jetzt!"];
 const DRACHE_RAT_FEUER = ["Vorsicht, ein Feuerball!", "Achtung, weich aus!", "Pass auf, Feuer!"];
 const DRACHE_RAT_AUSGEWICHEN = ["Super ausgewichen!", "Wow, wie elegant!", "Gut gemacht!"];
-const DRACHE_RAT_TREFFER = ["Oh nein! Geht's dir gut?", "Beweg dich ein bisschen, dann trifft er dich nicht!", "Halb so wild, du schaffst das!"];
+const DRACHE_RAT_TREFFER = ["Oh nein! Geht's dir gut?", "Beweg dich ein bisschen, dann trifft er dich nicht!", "Halte durch, mein Ritter!"];
 const DRACHE_RAT_SCHWERT = ["Du bist so mutig!", "Gleich hast du ihn!", "Nur noch ein bisschen!", "Pass auf den Flügel auf!", "Was für ein Ritter!"];
 const DRACHE_RAT_SIEG = "Du warst großartig, mein Ritter!";
 const DRACHE_ENDE = "Dank der Unterstützung und der aufmunternden Worte seiner Prinzessin hat er diesen schweren Kampf gewonnen.";
@@ -1350,7 +1350,7 @@ const S6 = (() => {
     anzeige(); zeichne(0);
     $("wStart").hidden = false; $("wEnde").hidden = true;
   }
-  function start() { reset(); $("wStart").hidden = true; modus = "spiel"; blasen.w = {text: "Grrraaah!", rest: 1.5}; sagP("Los, Carina! Du schaffst das!", 2.2); }
+  function start() { reset(); $("wStart").hidden = true; modus = "spiel"; blasen.w = {text: "Grrraaah!", rest: 1.5}; sagP("Los, mein Ritter! Du schaffst das!", 2.2); }
   function anzeige() {
     $("wZeit").textContent = Math.floor(zeit) + " s";
     $("wHP").style.width = Math.max(0, hp) + "%";
@@ -1466,7 +1466,7 @@ const S6 = (() => {
               modus = "niederlage"; nT = 0; links = rechts = false;
               feuer.forEach(f => f.el.remove()); pfeile.forEach(q => q.el.remove()); feuer = []; pfeile = [];
               blasen.r = {text: "", rest: 0}; blasen.w = {text: "Grrrhahaha!", rest: 2.5};
-              sagP("Carina! Oh nein!", 1.6);
+              sagP("Mein Ritter! Oh nein!", 1.6);
               break;
             }
           } else {
