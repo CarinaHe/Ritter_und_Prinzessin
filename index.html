@@ -76,6 +76,9 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 .abenteuer .atext{position:absolute;left:14px;right:14px;bottom:14px;display:grid;gap:2px;background:rgba(255,253,245,.92);border:2px solid #22183a;border-radius:14px;padding:10px 16px}
 .abenteuer .atext b{font-family:Caveat,cursive;font-size:clamp(28px,5vw,40px);line-height:1}
 .abenteuer .atext span{font-size:15px;color:#5a4a2a}
+.kampfsteuer{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}.kampfsteuer .jetztknopf{margin:0}
+.kampfsteuer .seite{width:64px;height:52px;background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);font-size:24px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+.kampfsteuer .seite.an{background:#22183a;color:#ffd54a}
 .kap{grid-template-columns:auto 1fr}.kap .nr,.kap b,.kap span.txt,.kap i{grid-column:2}
 .kap::before{content:'';grid-row:1/span 4;width:10px;border-radius:99px;background:var(--akzent);margin-right:6px}
 #tNash{animation:zittern .18s infinite}@keyframes zittern{50%{transform:translateX(1.2px)}}
@@ -98,7 +101,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 .steuer button{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);font-size:22px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
 .steuer button.an{background:#22183a;color:#ffd54a}
 .steuer .o{grid-column:2;grid-row:1}.steuer .l{grid-column:1;grid-row:2}.steuer .u{grid-column:2;grid-row:2}.steuer .r{grid-column:3;grid-row:2}
-@media (min-width:900px) and (pointer:fine){.steuer{display:none}[data-v] .szene,[data-v] .anzeige{max-width:min(1200px,calc((100vh - 200px) * 2.1))}}
+@media (min-width:900px) and (pointer:fine){.steuer,.kampfsteuer .seite{display:none}[data-v] .szene,[data-v] .anzeige{max-width:min(1200px,calc((100vh - 200px) * 2.1))}}
 </style>
 <section data-v="titel" class="an">
   <div class="start">
@@ -359,11 +362,11 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 <section data-v="flucht">
   <div class="anzeige">
     <div>Zeit <b id="wZeit">0 s</b></div>
-    <div hidden>Keramik <b id="wKeramik">0</b></div>
+    <div>Carina <span class="launebalken"><i id="wRHP" style="width:100%;background:#3d8b5a"></i></span></div>
     <div>Drache <span class="launebalken"><i id="wHP" style="width:100%;background:#e8385f"></i></span></div>
   </div>
   <div class="szene">
-    <svg id="wSvg" viewBox="0 0 1200 520" role="img" aria-label="Rittersaal der düsteren Burg: Ritter Carina mit Pfeil und Bogen und die Prinzessin kämpfen gegen einen großen grünen Drachen">
+    <svg id="wSvg" viewBox="0 0 1200 520" role="img" aria-label="Rittersaal der düsteren Burg: Ritter Carina kämpft mit Pfeil und Bogen gegen einen großen grünen Drachen, die Prinzessin steht hinter ihr und feuert sie an">
       <!-- Rittersaal der düsteren Burg -->
       <rect width="1200" height="520" fill="#4a4266"/>
       <g stroke="#3b3357" stroke-width="3" fill="none">
@@ -396,9 +399,9 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div class="deckblatt" id="wStart">
       <div class="zettel">
         <h2>Die Flucht</h2>
-        <p>Ein Drache verstellt den beiden den Weg! Ritter Carina schießt mit Pfeil und Bogen. Die Prinzessin opfert ihre wunderschöne Keramik und wirft sie auf den Drachen: Vasen, Teller, kleine Skulpturen. Wirf nicht, wenn er sich hinter seinem Flügel versteckt, und schieß seine Feuerbälle ab, bevor sie dich treffen. Und wenn die Keramik ausgeht? Dann bleibt ja noch der Stöckelschuh…</p>
+        <p>Ein Drache verstellt den beiden den Weg! Ritter Carina schießt mit Pfeil und Bogen. Schieß nicht, wenn er sich hinter seinem Flügel versteckt, und weich seinen Feuerbällen aus. Und wenn die Pfeile ausgehen? Dann eben mit dem Schwert!</p>
         <button class="knopf" id="wLos">Los geht's</button>
-        <p class="klein" style="margin:10px 0 0">Werfen bzw. zuschlagen: aufs Bild tippen, Leertaste oder der Knopf unter dem Bild.</p>
+        <p class="klein" style="margin:10px 0 0">Ausweichen: Pfeiltasten ← → (am Handy die Pfeilknöpfe). Schießen bzw. zuschlagen: Leertaste, aufs Bild tippen oder der Knopf unter dem Bild.</p>
       </div>
     </div>
     <div class="deckblatt" id="wEnde" hidden>
@@ -409,7 +412,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       </div>
     </div>
   </div>
-  <button class="knopf jetztknopf" id="wWerfen">Werfen!</button>
+  <div class="kampfsteuer"><button class="seite" id="wLinks" aria-label="nach links ausweichen">←</button><button class="knopf jetztknopf" id="wWerfen">Schießen!</button><button class="seite" id="wRechts" aria-label="nach rechts ausweichen">→</button></div>
   <p class="hilfe">Am Handy am besten quer halten.</p>
 </section>
 
@@ -491,20 +494,27 @@ const WASNUN_MURREN = ["Mmmpf…", "Grmbl…", "Hmpf!"];
 const WASNUN_LAECHELN = ["Mmmh…", "Hihi…", "Zzz… schön…"];
 const WASNUN_WACH = "Mein Ritter!";
 const WASNUN_VERLOREN = "Die Prinzessin dreht sich auf die andere Seite und schnarcht weiter. Vielleicht war die Reihenfolge nicht ganz richtig? Versuch es nochmal!";
-// Kapitel 4: Die Flucht
-const DRACHE_KERAMIK = 30;       // so viele Stücke hat die Prinzessin
-const DRACHE_TREFFER = 4;        // Schaden pro Keramik-Treffer (der Drache hat 100)
-const DRACHE_PFEIL = 3;          // Schaden pro Pfeil von Carina (vom Pferd aus)
-const DRACHE_RITTER_PFEIL_NACH = 0.25;   // Carina schießt so viele Sekunden nach jedem Wurf der Prinzessin
-const DRACHE_RITTER_SCHWERT_NACH = 0.5;  // und schlägt so viele Sekunden nach jedem Schuhschlag zu
-const DRACHE_SCHWERT = 3;        // Schaden pro Schwerthieb (zu Fuß, wenn die Pfeile alle sind)
-const DRACHE_SCHUH = 3;          // Schaden pro Schlag mit dem Stöckelschuh
-const DRACHE_SCHUH_AB = 20;      // ab so wenig Drachen-Kraft (oder ohne Keramik) gehen Keramik UND Pfeile aus: Schuh und Schwert
-const DRACHE_CARINA = ["Für die Prinzessin!", "Nimm das, Drache!", "Los Nash!", "Ich mach das schon!"];
-const DRACHE_PRINZESSIN = ["Die war eh nicht so schön!", "Meine beste Vase!", "Achtung, Teller!", "Das war ein Unikat!", "Ich mach eh eine neue."];
-const DRACHE_SCHUH_SAGT = ["Nimm das!", "Mit Absatz!", "Für meine Vasen!", "Das war Handarbeit!"];
-const DRACHE_SAGT = ["Grrraaah!", "Meine Schuppen!", "Aua, mein Schwanz!", "Wer wirft hier mit Geschirr?!"];
+// Kapitel 4: Die Flucht (der Spieler ist Ritter Carina, die Prinzessin gibt Ratschläge)
+const DRACHE_PFEILE = 30;        // so viele Pfeile hat Carina im Köcher
+const DRACHE_PFEIL = 4;          // Schaden pro Pfeil (der Drache hat 100)
+const DRACHE_TEMPO = 260;        // so schnell weicht Carina mit den Pfeiltasten aus
+const DRACHE_FEUER_SCHADEN = 25; // so viel Kraft kostet Carina ein Feuerball (sie hat 100)
+const DRACHE_VERLOREN = "Nachdem die Prinzessin Ritter Carina mit Streicheleinheiten und Küssen wiederbelebt hat, kannst du es nochmal versuchen.";
+const DRACHE_SCHWERT = 4;        // Schaden pro Schwerthieb
+const DRACHE_SCHWERT_AB = 20;    // ab so wenig Drachen-Kraft (oder wenn die Pfeile alle sind) kommt das Schwert
+const DRACHE_CARINA = ["Für die Prinzessin!", "Nimm das, Drache!", "Ich mach das schon!"];
+const DRACHE_SAGT = ["Grrraaah!", "Meine Schuppen!", "Aua, mein Schwanz!", "Wer schießt hier?!"];
 const DRACHE_SIEG = "Uuuargh… ich geb auf…";
+// liebe, hilfreiche Ratschläge der Prinzessin
+const DRACHE_RAT = ["Du machst das super!", "Ziel auf den Bauch, da ist er weich!", "Ich glaub an dich, Carina!", "Ganz ruhig, du schaffst das!", "Weiter so, mein Ritter!", "Er wird schon müde!", "Atme durch und ziel in Ruhe."];
+const DRACHE_RAT_FLUEGEL = ["Warte kurz, er versteckt sich hinter dem Flügel.", "Jetzt lieber nicht, der Flügel ist oben.", "Geduld, gleich kommt er wieder raus."];
+const DRACHE_RAT_JETZT = ["Jetzt! Der Flügel ist weg!", "Jetzt hast du freie Bahn!", "Los, jetzt!"];
+const DRACHE_RAT_FEUER = ["Vorsicht, ein Feuerball!", "Achtung, weich aus!", "Pass auf, Feuer!"];
+const DRACHE_RAT_AUSGEWICHEN = ["Super ausgewichen!", "Wow, wie elegant!", "Gut gemacht!"];
+const DRACHE_RAT_TREFFER = ["Oh nein! Geht's dir gut?", "Beweg dich ein bisschen, dann trifft er dich nicht!", "Halb so wild, du schaffst das!"];
+const DRACHE_RAT_SCHWERT = ["Du bist so mutig!", "Gleich hast du ihn!", "Nur noch ein bisschen!", "Pass auf den Flügel auf!", "Was für ein Ritter!"];
+const DRACHE_RAT_SIEG = "Du warst großartig, mein Ritter!";
+const DRACHE_ENDE = "Dank der Unterstützung und der aufmunternden Worte seiner Prinzessin hat er diesen schweren Kampf gewonnen.";
 // Kapitel 5: Der Heimweg (kleiner Film)
 const HEIM_CARINA1 = "Da ist ja mein tapferes Pferd!";
 const HEIM_PRINZESSIN1 = "Tapfer? Sie zittert ja!";
@@ -1301,14 +1311,14 @@ const KUSS = (() => {
 
 // =============== Abenteuer 3: Die Flucht ===============
 const S6 = (() => {
-  const RX0 = 380, FX_KAMPF = 850, WX = 960, BODEN_W = 470, PX0 = 150, PX_SCHUH = 785;
-  const HAND = {x: 162, y: 380}, ZIEL = {x: 812, y: 212}, MAUL = {x: 762, y: 222};
-  let pfeile, modus, zeit, hp, keramik, kuehl, betaeubt, wurfT, fluege, feuer, scherben, schild, schildZiel, schildT, feuerT, ritter, endZeit, schnee, t, blasen, schuh, px, schlagT;
+  const RX0 = 400, KX_MIN = 330, KX_MAX = 600, PX = 250, FX_KAMPF = 850, WX = 960, BODEN_W = 470;
+  const MAUL = {x: 762, y: 222};
+  let leben, pxP, nT, kx, links, rechts, pfeile, modus, zeit, hp, vorrat, kuehl, betaeubt, feuer, scherben, schild, schildZiel, schildT, feuerT, ritter, endZeit, schnee, t, blasen, schwert, ratT, zeigeT;
   $("wPrinz").innerHTML = figurPrinzessin("w");
-  const koecher = (id, x, y, pfeile) => '<g transform="translate(' + x + ',' + y + ') rotate(-25)">' +
-    Array.from({length: pfeile}, (_, i) => '<g id="' + id + i + '"><path d="M' + (-5 + i * 2.5) + '-26v-16" stroke="#8b5a2b" stroke-width="2"/><path d="M' + (-5 + i * 2.5) + '-42l-3-6M' + (-5 + i * 2.5) + '-42l3-6" stroke="#e8385f" stroke-width="2.5" stroke-linecap="round"/></g>').join("") +
+  const koecher = (id, x, y, n) => '<g transform="translate(' + x + ',' + y + ') rotate(-25)">' +
+    Array.from({length: n}, (_, i) => '<g id="' + id + i + '"><path d="M' + (-5 + i * 2.5) + '-26v-16" stroke="#8b5a2b" stroke-width="2"/><path d="M' + (-5 + i * 2.5) + '-42l-3-6M' + (-5 + i * 2.5) + '-42l3-6" stroke="#e8385f" stroke-width="2.5" stroke-linecap="round"/></g>').join("") +
     '<rect x="-8" y="-28" width="16" height="48" rx="4" fill="#8b5a2b"' + S + '/><path d="M-8-18h16M-8 10h16" stroke="#5a3825" stroke-width="2.5"/></g>';
-  // Carina zu Fuß mit Pfeil und Bogen
+  // Carina mit Pfeil und Bogen
   $("wRitter").innerHTML = koecher("wKP", -16, -90, 5) + figurCarinaStehend("wb") +
     '<g id="wBogen" transform="translate(0,28)">' +
       '<rect x="2" y="-140" width="38" height="8" rx="4" fill="#c9cdd6"' + S + '/>' +
@@ -1319,48 +1329,50 @@ const S6 = (() => {
       '<path id="wZugArm" d="M-2-132L14-136" stroke="#22183a" stroke-width="10" stroke-linecap="round"/><path id="wZugArm2" d="M-2-132L14-136" stroke="#c9cdd6" stroke-width="6" stroke-linecap="round"/>' +
       '<circle id="wZugHand" cx="14" cy="-136" r="4.5" fill="#f2c9a5"' + S + '/></g>';
   $("wbCArm").setAttribute("opacity", 0);
+  // Carina mit Schwert
   $("wFuss").innerHTML = koecher("wKL", -16, -90, 0) + figurCarinaStehend("wf");
   $("wfCArm").insertAdjacentHTML("afterbegin", SCHWERT_IN_HAND);
   const PFEIL = '<path d="M-26 0h46" stroke="#8b5a2b" stroke-width="3"/><path d="M18-5l12 5-12 5z" fill="#c9cdd6" stroke="#22183a" stroke-width="1.5"/><path d="M-26 0l-7-6M-26 0l-7 6M-20 0l-7-6M-20 0l-7 6" stroke="#e8385f" stroke-width="2.5"/>';
   $("wWM").innerHTML = figurDrache();
   $("wBlasen").innerHTML = blaseHTML("wBP") + blaseHTML("wBR") + blaseHTML("wBW");
-  schnee = Array.from({length: 45}, (_, i) => ({x: (i * 271) % 1200, y: (i * 97) % 520, r: 1.5 + (i % 3), v: 30 + (i % 5) * 12}));
-  $("wSchnee").innerHTML = schnee.map((f, i) => '<circle id="wF' + i + '" r="' + f.r + '"/>').join("");
+  schnee = [];
   t = 0;
+  const sagP = (text, dauer = 1.8) => { blasen.p = {text, rest: dauer}; ratT = 2.8 + Math.random() * 1.5; zeigeT = Math.min(dauer, 1.2); };
 
   function reset() {
-    (fluege || []).forEach(f => f.el.remove()); (feuer || []).forEach(g => g.el.remove()); (pfeile || []).forEach(g => g.el.remove()); pfeile = []; (scherben || []).forEach(g => g.el.remove());
-    modus = "start"; zeit = 0; hp = 100; keramik = DRACHE_KERAMIK; kuehl = 0; betaeubt = 0; wurfT = 9; endZeit = 0; schuh = false; px = PX0; schlagT = -1;
-    fluege = []; feuer = []; scherben = []; schild = 0; schildZiel = 0; schildT = 3; feuerT = 3.5;
-    ritter = {fx: RX0, phase: "warten", t: 1.5, st: 0, schwung: 0, getroffen: false, lauf: 0, bogen: 0, schussT: -1, hiebT: -1};
+    (feuer || []).forEach(g => g.el.remove()); (pfeile || []).forEach(g => g.el.remove()); (scherben || []).forEach(g => g.el.remove());
+    leben = 100; pxP = PX; nT = 0; kx = RX0; links = false; rechts = false; modus = "start"; zeit = 0; hp = 100; vorrat = DRACHE_PFEILE; kuehl = 0; betaeubt = 0; endZeit = 0; schwert = false; ratT = 2; zeigeT = 0;
+    pfeile = []; feuer = []; scherben = []; schild = 0; schildZiel = 0; schildT = 3; feuerT = 3.5;
+    ritter = {fx: RX0, phase: "warten", st: 0, schwung: 0, getroffen: false, lauf: 0, bogen: 0};
     blasen = {p: {text: "", rest: 0}, r: {text: "", rest: 0}, w: {text: "", rest: 0}};
-    $("wFx").innerHTML = ""; $("wWerfen").textContent = "Werfen!"; $("wSchuh").setAttribute("opacity", 0);
+    $("wFx").innerHTML = ""; $("wWerfen").textContent = "Schießen!";
     $("wDTot").setAttribute("opacity", 0); $("wDAuge").setAttribute("opacity", 1);
-    anzeige();
+    anzeige(); zeichne(0);
     $("wStart").hidden = false; $("wEnde").hidden = true;
   }
-  function start() { reset(); $("wStart").hidden = true; modus = "spiel"; blasen.w = {text: "Grrraaah!", rest: 1.5}; }
+  function start() { reset(); $("wStart").hidden = true; modus = "spiel"; blasen.w = {text: "Grrraaah!", rest: 1.5}; sagP("Los, Carina! Du schaffst das!", 2.2); }
   function anzeige() {
     $("wZeit").textContent = Math.floor(zeit) + " s";
-    $("wKeramik").textContent = keramik;
     $("wHP").style.width = Math.max(0, hp) + "%";
+    $("wRHP").style.width = Math.max(0, leben) + "%";
+    $("wRHP").style.background = leben > 50 ? "#3d8b5a" : leben > 25 ? "#e8a33d" : "#e8385f";
   }
-  function werfen() {
+  // Spieler: Pfeil schießen bzw. mit dem Schwert zuschlagen
+  function aktion() {
     if (modus !== "spiel" || betaeubt > 0 || kuehl > 0) return;
-    if (schuh) {
-      if (px > PX_SCHUH + 2) return;          // erst hinlaufen
-      kuehl = 0.4; wurfT = 0; schlagT = 0.16;  // Treffer kurz nach dem Ausholen
-      if (ritter.fx >= FX_KAMPF) ritter.hiebT = DRACHE_RITTER_SCHWERT_NACH;  // Carina schlägt kurz danach zu
+    const r = ritter;
+    if (schwert) {
+      if (r.fx < FX_KAMPF || r.phase !== "warten") return;
+      kuehl = 0.45; r.phase = "schlag"; r.st = 0; r.getroffen = false;
       return;
     }
-    if (keramik <= 0) return;
-    keramik--; kuehl = 0.4; wurfT = 0;
-    ritter.schussT = DRACHE_RITTER_PFEIL_NACH;  // Carina schießt kurz danach (Bogen spannen)
-    const el = document.createElementNS(NS, "g"); el.innerHTML = zufall(KERAMIK);
-    $("wKeramikFlug").appendChild(el);
-    fluege.push({el, f: 0, zy: ZIEL.y + (Math.random() - 0.5) * 70, dreh: (Math.random() < 0.5 ? -1 : 1) * (400 + Math.random() * 300)});
-    if (Math.random() < 0.25) blasen.p = {text: zufall(DRACHE_PRINZESSIN), rest: 1.4};
-    anzeige();
+    if (vorrat <= 0) return;
+    vorrat--; kuehl = 0.45; r.bogen = 0.3;
+    const el = document.createElementNS(NS, "g"); el.innerHTML = PFEIL; $("wPfeile").appendChild(el);
+    pfeile.push({el, f: 0, sx: kx + 51, sy: BODEN_W - 86, zx: 850, zy: 230 + Math.random() * 100});
+    if (Math.random() < 0.15) blasen.r = {text: zufall(DRACHE_CARINA), rest: 1.2};
+    if (schild > 0.6 && Math.random() < 0.7) sagP(zufall(DRACHE_RAT_FLUEGEL));
+    if (vorrat === 5) sagP("Nur noch fünf Pfeile, ziel gut!");
   }
   function splitter(x, y, farben) {
     for (let i = 0; i < 7; i++) {
@@ -1372,182 +1384,194 @@ const S6 = (() => {
   }
   function schaden(n) {
     hp = Math.max(0, hp - n);
-    if (Math.random() < 0.3) blasen.w = {text: zufall(DRACHE_SAGT), rest: 1.3};
+    if (Math.random() < 0.25) blasen.w = {text: zufall(DRACHE_SAGT), rest: 1.3};
     $("wWM").setAttribute("opacity", 0.6);
     setTimeout(() => $("wWM").setAttribute("opacity", 1), 120);
   }
-  function schiessen() {
-    ritter.bogen = 0.35;
-    const el = document.createElementNS(NS, "g"); el.innerHTML = PFEIL; $("wPfeile").appendChild(el);
-    pfeile.push({el, f: 0, sx: RX0 + 51, sy: BODEN_W - 86, zx: 860, zy: 280 + Math.random() * 70});
-    if (Math.random() < 0.3) blasen.r = {text: zufall(DRACHE_CARINA), rest: 1.4};
-  }
-  function zumSchuh(grund) {
-    schuh = true; keramik = 0; ritter.fx = RX0; ritter.t = 0.8; $("wWerfen").textContent = "Zuschlagen!"; $("wSchuh").setAttribute("opacity", 1);
+  function zumSchwert() {
+    schwert = true; vorrat = 0; ritter.fx = kx; ritter.phase = "warten";
+    $("wWerfen").textContent = "Zuschlagen!";
     feuer.forEach(g => g.el.remove()); feuer = [];
-    blasen.p = {text: grund, rest: 2.2};
+    pfeile.forEach(q => q.el.remove()); pfeile = [];
     blasen.r = {text: "Keine Pfeile mehr? Dann eben das Schwert!", rest: 2.2};
+    sagP("Jetzt mit dem Schwert, du schaffst das!", 2.2);
   }
   function tick(dt) {
     t += dt;
     if (modus === "spiel") {
       zeit += dt;
       kuehl = Math.max(0, kuehl - dt); betaeubt = Math.max(0, betaeubt - dt);
-      // Flügel als Schild: geht langsam hoch, damit man es kommen sieht
+      // Flügel als Schild
       schildT -= dt;
       if (schildT <= 0) {
-        if (schildZiel === 0) { schildZiel = 1; schildT = 1.2 + Math.random() * 0.8; }
-        else { schildZiel = 0; schildT = 2.2 + Math.random() * 2; }
+        if (schildZiel === 0) { schildZiel = 1; schildT = 1.2 + Math.random() * 0.8; if (Math.random() < 0.5) sagP(zufall(DRACHE_RAT_FLUEGEL)); }
+        else { schildZiel = 0; schildT = 2.2 + Math.random() * 2; if (Math.random() < 0.4) sagP(zufall(DRACHE_RAT_JETZT)); }
       }
-      // Feuerbälle (nur solange die Prinzessin noch wirft)
+      // Feuerbälle auf Carina (nur in der Bogen-Phase)
       feuerT -= dt;
-      if (!schuh && feuerT <= 0 && schildZiel === 0) {
+      if (!schwert && feuerT <= 0 && schildZiel === 0) {
         feuerT = 3 + Math.random() * 1.8;
         const el = document.createElementNS(NS, "g"); el.innerHTML = FEUERBALL; $("wGeschenke").appendChild(el);
-        feuer.push({el, f: 0, dauer: 1.6});
+        feuer.push({el, f: 0, dauer: 1.7, zx: kx + 20});  // zielt dorthin, wo Carina gerade steht
         blasen.w = {text: "Fauch!", rest: 1};
+        sagP(zufall(DRACHE_RAT_FEUER), 1.4);
       }
-      // Ritter Carina: erst Pfeil und Bogen vom Pferd, dann zu Fuß mit dem Schwert
+      // Ausweichen mit den Pfeiltasten (nur mit dem Bogen)
+      if (!schwert && betaeubt <= 0) kx = Math.max(KX_MIN, Math.min(KX_MAX, kx + ((rechts ? 1 : 0) - (links ? 1 : 0)) * DRACHE_TEMPO * dt));
+      // Carina mit dem Schwert
       const r = ritter;
       r.bogen = Math.max(0, r.bogen - dt);
-      if (!schuh) {
-        if (r.schussT >= 0) { r.schussT -= dt; if (r.schussT < 0) schiessen(); }
-      } else if (r.fx < FX_KAMPF) {
-        r.fx = Math.min(FX_KAMPF, r.fx + 260 * dt); r.lauf += dt * 14;
-      } else {
-        r.lauf = 0;
-        if (r.hiebT >= 0) { r.hiebT -= dt; if (r.hiebT < 0 && r.phase === "warten") { r.phase = "schlag"; r.st = 0; r.getroffen = false; } }
-        if (r.phase === "warten") {}
-        else {
+      if (schwert) {
+        if (r.fx < FX_KAMPF) { r.fx = Math.min(FX_KAMPF, r.fx + 260 * dt); r.lauf += dt * 14; }
+        else r.lauf = 0;
+        if (r.phase === "schlag") {
           r.st += dt; r.schwung = Math.sin(Math.min(1, r.st / 0.35) * Math.PI);
           if (!r.getroffen && r.st > 0.18) {
             r.getroffen = true;
-            if (schild > 0.6) effekt("wFx", 905, 320, "Klong!"); else { schaden(DRACHE_SCHWERT); effekt("wFx", 910, 330, "Zack!", "#e8385f"); }
+            if (schild > 0.6) { effekt("wFx", 905, 320, "Klong!"); betaeubt = 0.8; sagP(zufall(DRACHE_RAT_TREFFER)); }
+            else { schaden(DRACHE_SCHWERT); effekt("wFx", 910, 330, "Zack!", "#e8385f"); }
           }
           if (r.st > 0.4) { r.phase = "warten"; r.schwung = 0; }
         }
       }
-      // Pfeile im Flug
+      // Pfeile im Flug (treffen Drachen oder Feuerbälle)
       for (let i = pfeile.length - 1; i >= 0; i--) {
         const q = pfeile[i];
         q.f += dt / 0.5;
         q.x = q.sx + (q.zx - q.sx) * q.f; q.y = q.sy + (q.zy - q.sy) * q.f - 40 * Math.sin(Math.PI * Math.min(1, q.f));
+        const g = feuer.find(g => Math.hypot(g.x - q.x, g.y - q.y) < 40);
+        if (g) {
+          splitter(q.x, q.y, ["#ffb300", "#ff7a1a", "#e8385f"]); effekt("wFx", q.x, q.y - 20, "Zisch!", "#ff7a1a");
+          q.el.remove(); pfeile.splice(i, 1); g.el.remove(); feuer.splice(feuer.indexOf(g), 1);
+          if (Math.random() < 0.5) sagP("Super Schuss!");
+          continue;
+        }
         if (q.f >= 1) {
           q.el.remove(); pfeile.splice(i, 1);
           if (schild > 0.6) effekt("wFx", q.zx - 20, q.zy - 20, "Klong!"); else { schaden(DRACHE_PFEIL); effekt("wFx", q.zx, q.zy - 20, "Tschak!", "#e8385f"); }
         }
       }
-      // Keramik im Flug
-      for (let i = fluege.length - 1; i >= 0; i--) {
-        const k = fluege[i];
-        k.f += dt / 0.75;
-        k.x = HAND.x + (ZIEL.x - HAND.x) * k.f; k.y = HAND.y + (k.zy - HAND.y) * k.f - 170 * Math.sin(Math.PI * Math.min(1, k.f));
-        const g = feuer.find(g => Math.hypot(g.x - k.x, g.y - k.y) < 38);
-        if (g) {
-          splitter(k.x, k.y, ["#fdfdf8", "#5b8dd6", "#ffb300", "#e8385f"]); effekt("wFx", k.x, k.y - 20, "Zisch!", "#ff7a1a");
-          k.el.remove(); fluege.splice(i, 1); g.el.remove(); feuer.splice(feuer.indexOf(g), 1); continue;
-        }
-        if (k.f >= 1) {
-          k.el.remove(); fluege.splice(i, 1);
-          if (schild > 0.6) { effekt("wFx", ZIEL.x - 50, k.y - 30, "Dong!"); splitter(ZIEL.x - 60, k.y, ["#fdfdf8", "#5b8dd6"]); }
-          else { schaden(DRACHE_TREFFER); effekt("wFx", ZIEL.x, k.y - 30, "Klirr!", "#5b8dd6"); splitter(ZIEL.x - 10, k.y, ["#fdfdf8", "#5b8dd6", "#c98d5a"]); }
-        }
-      }
-      // Feuerbälle zur Prinzessin
+      // Feuerbälle fliegen auf Carina
       for (let i = feuer.length - 1; i >= 0; i--) {
         const g = feuer[i];
         g.f += dt / g.dauer;
-        g.x = MAUL.x + (px + 10 - MAUL.x) * g.f; g.y = MAUL.y + (400 - MAUL.y) * g.f - 110 * Math.sin(Math.PI * Math.min(1, g.f));
+        g.x = MAUL.x + (g.zx - MAUL.x) * g.f; g.y = MAUL.y + (420 - MAUL.y) * g.f - 90 * Math.sin(Math.PI * Math.min(1, g.f));
         if (g.f >= 1) {
           g.el.remove(); feuer.splice(i, 1);
-          betaeubt = 1.2; effekt("wFx", px, 300, "Heiß!", "#ff7a1a"); splitter(px, 360, ["#ffb300", "#ff7a1a"]);
-          blasen.p = {text: "Mein Kleid!", rest: 1};
-        }
-      }
-      // Stöckelschuh-Phase
-      if (!schuh && hp > 0) {
-        if (hp <= DRACHE_SCHUH_AB) zumSchuh("Jetzt reicht's! Her mit dem Schuh!");
-        else if (keramik === 0 && !fluege.length) zumSchuh("Keine Keramik mehr? Dann eben der Schuh!");
-        if (schuh) { pfeile.forEach(q => q.el.remove()); pfeile = []; }
-      }
-      if (schuh) {
-        if (px < PX_SCHUH) px = Math.min(PX_SCHUH, px + 300 * dt);
-        if (schlagT >= 0) {
-          schlagT -= dt;
-          if (schlagT < 0) {
-            if (schild > 0.6) { effekt("wFx", 860, 330, "Klong!"); betaeubt = 0.8; blasen.p = {text: "Autsch, der Flügel!", rest: 1}; }
-            else { schaden(DRACHE_SCHUH); effekt("wFx", 870, 340, "Zack!", "#e8385f"); if (Math.random() < 0.35) blasen.p = {text: zufall(DRACHE_SCHUH_SAGT), rest: 1.2}; }
+          if (Math.abs(g.zx - (kx + 20)) < 42) {
+            betaeubt = 1.2; effekt("wFx", kx, 300, "Heiß!", "#ff7a1a"); splitter(kx, 380, ["#ffb300", "#ff7a1a"]);
+            leben = Math.max(0, leben - DRACHE_FEUER_SCHADEN);
+            blasen.r = {text: "Autsch!", rest: 1}; sagP(zufall(DRACHE_RAT_TREFFER));
+            if (leben <= 0) {
+              modus = "niederlage"; nT = 0; links = rechts = false;
+              feuer.forEach(f => f.el.remove()); pfeile.forEach(q => q.el.remove()); feuer = []; pfeile = [];
+              blasen.r = {text: "", rest: 0}; blasen.w = {text: "Grrrhahaha!", rest: 2.5};
+              sagP("Carina! Oh nein!", 1.6);
+              break;
+            }
+          } else {
+            effekt("wFx", g.zx, 420, "Puff!", "#ff7a1a"); splitter(g.zx, 430, ["#ffb300", "#ff7a1a"]);
+            if (Math.random() < 0.5) sagP(zufall(DRACHE_RAT_AUSGEWICHEN));
           }
         }
       }
+      if (modus !== "spiel") { anzeige(); zeichne(dt); return; }
+      // Pfeile alle (oder Drache fast besiegt): weiter mit dem Schwert
+      if (!schwert && hp > 0 && (hp <= DRACHE_SCHWERT_AB || (vorrat === 0 && !pfeile.length))) zumSchwert();
+      // allgemeine Ratschläge der Prinzessin
+      ratT -= dt;
+      if (ratT <= 0) sagP(zufall(schwert ? DRACHE_RAT_SCHWERT : DRACHE_RAT));
       if (hp <= 0) {
-        modus = "sieg"; endZeit = 0; blasen.w = {text: DRACHE_SIEG, rest: 999}; blasen.r = {text: "Gewonnen!", rest: 999}; blasen.p = {text: "", rest: 0};
-        fluege.forEach(k => k.el.remove()); feuer.forEach(g => g.el.remove()); pfeile.forEach(q => q.el.remove()); fluege = []; feuer = []; pfeile = [];
+        modus = "sieg"; endZeit = 0; blasen.w = {text: DRACHE_SIEG, rest: 999}; blasen.r = {text: "Gewonnen!", rest: 999};
+        feuer.forEach(g => g.el.remove()); pfeile.forEach(q => q.el.remove()); feuer = []; pfeile = [];
         $("wDTot").setAttribute("opacity", 1); $("wDAuge").setAttribute("opacity", 0);
+        sagP(DRACHE_RAT_SIEG, 999);
       }
       anzeige();
+    } else if (modus === "niederlage") {
+      // Carina fällt um, die Prinzessin holt sie und zieht sie nach hinten aus dem Bild
+      nT += dt;
+      if (nT > 0.9 && nT < 2.4) pxP = Math.min(kx - 125, pxP + 160 * dt);
+      if (nT > 2 && nT - dt <= 2) sagP("Komm, ich bring dich hier raus.", 2.4);
+      if (nT > 2.6) { const d = 150 * dt; kx -= d; pxP -= d; }
+      if (nT > 6.2) {
+        modus = "ende";
+        $("wEndtitel").textContent = "Ritter Carina ist gefallen!";
+        $("wEndtext").textContent = DRACHE_VERLOREN;
+        $("wWeiter").hidden = true; $("wEnde").hidden = false; $("wNochmal").focus();
+      }
     } else if (modus === "sieg") {
       endZeit += dt;
-      schildZiel = 0;
-      ritter.schwung = 0; ritter.lauf = 0;
-      if (endZeit > 2.8) {
-        modus = "ende"; markiere("flucht");
+      schildZiel = 0; ritter.schwung = 0; ritter.lauf = 0;
+      if (endZeit > 3) {
+        modus = "ende"; markiere("flucht"); $("wWeiter").hidden = false;
         $("wEndtitel").textContent = "Der Drache ist besiegt!";
-        $("wEndtext").textContent = "Ritter Carina und die Prinzessin haben den Drachen besiegt, nach " + Math.round(zeit) + " Sekunden: mit Pfeil und Bogen, Keramik, Schwert und am Ende sogar mit dem Stöckelschuh. Der Weg ist frei!";
+        $("wEndtext").textContent = "Ritter Carina hat den Drachen nach nur " + Math.round(zeit) + " Sekunden besiegt. " + DRACHE_ENDE;
         $("wEnde").hidden = false; $("wWeiter").focus();
       }
     }
-    // ---- Zeichnen ----
+    zeichne(dt);
+  }
+  function zeichne(dt) {
     schild += (schildZiel - schild) * Math.min(1, dt * 5);
     let dT = "translate(" + WX + "," + (BODEN_W - Math.abs(Math.sin(t * 2)) * 4).toFixed(1) + ")";
     if (modus === "sieg" || (modus === "ende" && hp <= 0)) dT = "translate(" + (WX + 120) + "," + BODEN_W + ") rotate(" + Math.min(75, endZeit * 55).toFixed(1) + ") translate(-120,0)";
     $("wWM").setAttribute("transform", dT);
     $("wFluegel").setAttribute("transform", "translate(-10,-190) rotate(" + (-105 * schild + Math.sin(t * 3) * 4).toFixed(1) + ")");
     $("wDFlamme").setAttribute("opacity", feuer.some(g => g.f < 0.2) ? 1 : 0);
-    // Ritter zu Fuß: erst mit Bogen, dann mit Schwert
-    const r = ritter, lauf = r.lauf ? Math.sin(r.lauf) : 0, zuFuss = schuh;
-    $("wRitter").setAttribute("opacity", zuFuss ? 0 : 1);
-    $("wFuss").setAttribute("opacity", zuFuss ? 1 : 0);
-    $("wRitter").setAttribute("transform", "translate(" + RX0 + "," + BODEN_W + ") scale(0.8)");
-    // gespannt mit eingelegtem Pfeil; kurz nach dem Schuss Sehne locker und kein Pfeil
+    // Carina: Bogen oder Schwert
+    const r = ritter, lauf = r.lauf ? Math.sin(r.lauf) : 0;
+    const blink = betaeubt > 0 && Math.floor(betaeubt * 10) % 2 ? 0.4 : 1;
+    $("wRitter").setAttribute("opacity", schwert ? 0 : blink);
+    $("wFuss").setAttribute("opacity", schwert ? blink : 0);
+    const geht = !schwert && modus === "spiel" && (links !== rechts) ? Math.abs(Math.sin(t * 14)) * 4 : 0;
+    const gefallen = modus === "niederlage" || (modus === "ende" && leben <= 0);
+    const kipp = gefallen ? -90 * Math.min(1, nT / 0.6) : 0;
+    $("wRitter").setAttribute("transform", "translate(" + kx.toFixed(1) + "," + (BODEN_W - geht - (gefallen ? 6 : 0)).toFixed(1) + ") rotate(" + kipp.toFixed(1) + ") scale(0.8)");
+    if (gefallen) $("wRitter").setAttribute("opacity", 1);
     const sx = r.bogen > 0 ? 30 : 14;
     $("wSehne").setAttribute("d", "M30-178L" + sx + "-136L30-94");
-    $("wPfeilAuf").setAttribute("opacity", r.bogen > 0 ? 0 : 1);
+    $("wPfeilAuf").setAttribute("opacity", r.bogen > 0 || vorrat <= 0 ? 0 : 1);
     $("wZugArm").setAttribute("d", "M-2-132L" + sx + "-136"); $("wZugArm2").setAttribute("d", "M-2-132L" + sx + "-136");
     $("wZugHand").setAttribute("cx", sx);
-    // Köcher leert sich zusammen mit der Keramik
-    const imKoecher = schuh ? 0 : Math.ceil(5 * keramik / DRACHE_KERAMIK);
+    const imKoecher = schwert ? 0 : Math.ceil(5 * vorrat / DRACHE_PFEILE);
     for (let i = 0; i < 5; i++) $("wKP" + i).setAttribute("opacity", i < imKoecher ? 1 : 0);
     $("wFuss").setAttribute("transform", "translate(" + r.fx.toFixed(1) + "," + (BODEN_W - Math.abs(lauf) * 5).toFixed(1) + ") scale(0.8)");
     $("wfCArm").setAttribute("transform", "rotate(" + (r.fx < FX_KAMPF ? -40 : -150 + r.schwung * 105).toFixed(1) + ",0,-108)");
     for (const q of pfeile) q.el.setAttribute("transform", "translate(" + q.x.toFixed(1) + "," + q.y.toFixed(1) + ") rotate(" + (Math.atan2(q.zy - q.sy - 40 * Math.PI * Math.cos(Math.PI * q.f), q.zx - q.sx) * 180 / Math.PI).toFixed(0) + ")");
-    // Prinzessin: Wurf- bzw. Schlagbewegung
-    wurfT += dt;
-    const w = wurfT < 0.12 ? wurfT / 0.12 * 160 : wurfT < 0.3 ? 160 + (wurfT - 0.12) / 0.18 * 90 : Math.min(360, 250 + (wurfT - 0.3) * 600);
-    $("wArm").setAttribute("transform", "rotate(" + (w % 360).toFixed(1) + ",0,-108)");
-    const geht = schuh && px < PX_SCHUH && modus === "spiel";
-    $("wPrinz").setAttribute("transform", "translate(" + px.toFixed(1) + "," + (BODEN_W - (geht ? Math.abs(Math.sin(t * 14)) * 5 : 0)).toFixed(1) + ") scale(0.8)");
-    $("wPrinz").setAttribute("opacity", betaeubt > 0 && Math.floor(betaeubt * 10) % 2 ? 0.4 : 1);
-    for (const k of fluege) k.el.setAttribute("transform", "translate(" + k.x.toFixed(1) + "," + k.y.toFixed(1) + ") rotate(" + (k.f * k.dreh).toFixed(0) + ") scale(1.3)");
-    for (const g of feuer) g.el.setAttribute("transform", "translate(" + g.x.toFixed(1) + "," + g.y.toFixed(1) + ") rotate(" + (Math.atan2(400 - MAUL.y, px - MAUL.x) * 180 / Math.PI).toFixed(0) + ") scale(" + (1 + Math.sin(t * 30) * 0.08).toFixed(2) + ")");
+    // Prinzessin steht hinter Carina und zeigt beim Reden mit dem Finger nach vorne
+    zeigeT = Math.max(0, zeigeT - (dt || 0));
+    const ziehen = gefallen && nT > 2.4;
+    const laeuft = gefallen && ((nT > 0.9 && nT < 2.4 && pxP < kx - 126) || ziehen);
+    $("wArm").setAttribute("transform", "rotate(" + (ziehen ? -40 : zeigeT > 0 ? -95 + Math.sin(t * 14) * 8 : 0).toFixed(1) + ",0,-108)");
+    $("wPrinz").setAttribute("transform", "translate(" + pxP.toFixed(1) + "," + (BODEN_W - (laeuft ? Math.abs(Math.sin(t * 12)) * 4 : 0)).toFixed(1) + ") scale(" + (ziehen ? -0.8 : 0.8) + ",0.8)");
+    for (const g of feuer) g.el.setAttribute("transform", "translate(" + g.x.toFixed(1) + "," + g.y.toFixed(1) + ") rotate(" + (Math.atan2(420 - MAUL.y, g.zx - MAUL.x) * 180 / Math.PI).toFixed(0) + ") scale(" + (1 + Math.sin(t * 30) * 0.08).toFixed(2) + ")");
     for (let i = scherben.length - 1; i >= 0; i--) {
       const p = scherben[i]; p.rest -= dt; p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += 500 * dt;
       if (p.rest <= 0) { p.el.remove(); scherben.splice(i, 1); continue; }
       p.el.setAttribute("transform", "translate(" + p.x.toFixed(1) + "," + p.y.toFixed(1) + ") rotate(" + p.rot.toFixed(0) + ")");
     }
-    schnee.forEach((f, i) => { f.y += f.v * dt; if (f.y > 525) f.y = -5; $("wF" + i).setAttribute("cx", (f.x + Math.sin(t + i) * 8).toFixed(1)); $("wF" + i).setAttribute("cy", f.y.toFixed(1)); });
-    zeichneBlase("wBP", blasen.p, px + 10, 330, dt);
-    zeichneBlase("wBR", blasen.r, schuh ? ritter.fx : RX0, 360, dt);
+    zeichneBlase("wBP", blasen.p, Math.max(30, pxP + 6), 345, dt, 10, 1190, Math.max(120, pxP + 60));
+    zeichneBlase("wBR", blasen.r, schwert ? ritter.fx : kx + 10, schwert ? 345 : 270, dt);
     zeichneBlase("wBW", blasen.w, 790, 150, dt, 560, 1190, 900);
   }
-  $("wSvg").addEventListener("pointerdown", werfen);
-  $("wWerfen").addEventListener("click", werfen);
+  $("wSvg").addEventListener("pointerdown", aktion);
+  $("wWerfen").addEventListener("click", aktion);
   $("wLos").addEventListener("click", start);
   $("wNochmal").addEventListener("click", start);
   $("wWeiter").addEventListener("click", () => zeige("heim"));
+  // Pfeilknöpfe am Handy
+  for (const [id, seite] of [["wLinks", "l"], ["wRechts", "r"]]) {
+    const b = $(id);
+    b.addEventListener("pointerdown", e => { e.preventDefault(); if (seite === "l") links = true; else rechts = true; b.classList.add("an"); });
+    const los = () => { if (seite === "l") links = false; else rechts = false; b.classList.remove("an"); };
+    b.addEventListener("pointerup", los); b.addEventListener("pointercancel", los); b.addEventListener("pointerleave", los);
+  }
   function taste(e, an) {
+    if (["ArrowLeft", "a", "A"].includes(e.key)) { links = an; return modus === "spiel"; }
+    if (["ArrowRight", "d", "D"].includes(e.key)) { rechts = an; return modus === "spiel"; }
     if (e.key !== " " && e.key !== "Enter") return false;
-    if (an && !e.repeat) werfen();
+    if (an && !e.repeat) aktion();
     return modus === "spiel";
   }
   return {reset, tick, taste, loslassen() {}};
