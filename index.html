@@ -150,25 +150,37 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
   </div>
 </section>
 <section data-v="prinzessin">
-  <div class="start liste">
+  <div class="start liste" style="max-width:1200px">
     <h2>Ritter Carina und die Prinzessin</h2>
-    <svg class="bild" viewBox="0 0 460 300" role="img" aria-label="Im Saal der Burg Cumberland singt ein Minnesänger mit Laute. Ein paar Leute hören zu, darunter Ritter Carina in Rüstung.">
-      <rect width="460" height="300" rx="20" fill="#8d82a8"/>
-      <g stroke="#7a7096" stroke-width="2" fill="none"><path d="M0 50h460M0 100h460M0 150h460M0 200h460"/><path d="M60 0v50M180 0v50M300 0v50M420 0v50M120 50v50M240 50v50M360 50v50M60 100v50M180 100v50M300 100v50M420 100v50M120 150v50M240 150v50M360 150v50M60 200v50M180 200v50M300 200v50M420 200v50"/></g>
-      <path d="M40 20h40v80l-20-14-20 14z" fill="#e8385f" stroke="#22183a" stroke-width="2.5"/><path d="M60 40l6 12-6 12-6-12z" fill="#ffd54a"/>
-      <path d="M380 20h40v80l-20-14-20 14z" fill="#5b8dd6" stroke="#22183a" stroke-width="2.5"/><circle cx="400" cy="52" r="8" fill="#ffd54a"/>
-      <path d="M190 30v40M178 70h24" stroke="#22183a" stroke-width="3"/><path d="M190 30q-6-10 0-16q6 6 0 16" fill="#ffb300"/>
-      <rect y="250" width="460" height="50" fill="#8b5a2b"/><path d="M0 250h460" stroke="#22183a" stroke-width="3"/>
-      <rect x="20" y="228" width="190" height="12" rx="4" fill="#a8703f" stroke="#22183a" stroke-width="2.5"/><path d="M34 240v22M196 240v22" stroke="#22183a" stroke-width="5"/>
+  </div>
+  <div class="szene" style="margin-top:14px">
+    <svg id="mSvg" viewBox="0 0 1200 520" role="img" aria-label="Im Saal der Burg Cumberland singt ein Minnesänger die Ballade von der gefangenen Prinzessin. Ritter Carina hört zu und beschließt, sie zu retten. Nash kommt ängstlich aus ihrem Versteck.">
+      <rect width="1200" height="520" fill="#8d82a8"/>
+      <g stroke="#7a7096" stroke-width="3" fill="none">
+        <path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200"/>
+        <path d="M100 0v80M300 0v80M500 0v80M700 0v80M900 0v80M1100 0v80M200 80v80M400 80v80M600 80v80M800 80v80M1000 80v80M100 160v80M300 160v80M500 160v80M700 160v80M900 160v80M1100 160v80M200 240v80M400 240v80M600 240v80M800 240v80M1000 240v80M100 320v80M300 320v80M500 320v80M700 320v80M900 320v80M1100 320v80"/>
+      </g>
+      <path d="M330 30h70v170l-35-26-35 26z" fill="#e8385f" stroke="#22183a" stroke-width="3"/><path d="M365 70l13 25-13 25-13-25z" fill="#ffd54a"/>
+      <path d="M1060 30h70v170l-35-26-35 26z" fill="#5b8dd6" stroke="#22183a" stroke-width="3"/><circle cx="1095" cy="100" r="16" fill="#ffd54a"/>
+      <g transform="translate(700,0)"><path d="M0 0v60" stroke="#22183a" stroke-width="3"/><path d="M-70 60h140l-20 20h-100z" fill="#8b5a2b" stroke="#22183a" stroke-width="3"/>
+        <g fill="#fdfdf8" stroke="#22183a" stroke-width="2"><rect x="-60" y="44" width="10" height="18"/><rect x="-5" y="44" width="10" height="18"/><rect x="50" y="44" width="10" height="18"/></g>
+        <g fill="#ffb300"><path class="flackern" d="M-55 42q-6-8 0-16q6 8 0 16z"/><path class="flackern" d="M0 42q-6-8 0-16q6 8 0 16z"/><path class="flackern" d="M55 42q-6-8 0-16q6 8 0 16z"/></g></g>
+      <rect y="440" width="1200" height="80" fill="#8b5a2b"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
+      <ellipse cx="760" cy="470" rx="360" ry="20" fill="#b33a4f" stroke="#22183a" stroke-width="2"/>
+      <g id="mNash"></g>
+      <rect x="150" y="0" width="80" height="440" fill="#9a90b8" stroke="#22183a" stroke-width="3"/>
+      <rect x="140" y="0" width="100" height="24" fill="#9a90b8" stroke="#22183a" stroke-width="3"/><rect x="140" y="420" width="100" height="22" fill="#9a90b8" stroke="#22183a" stroke-width="3"/>
+      <rect x="290" y="392" width="330" height="16" rx="5" fill="#a8703f" stroke="#22183a" stroke-width="3"/><path d="M310 408v32M600 408v32" stroke="#22183a" stroke-width="7"/>
       <g id="mLeute"></g>
-      <g id="mCarina" transform="translate(238,268) scale(0.95)"></g>
+      <g id="mCarina"></g>
       <g id="mSaenger"></g>
-      <g fill="#ffd54a" stroke="#22183a" stroke-width="1" font-family="Caveat,cursive" font-size="28"><text x="300" y="96" class="noten1">♪</text><text x="322" y="74" class="noten2">♫</text><text x="282" y="64" class="noten3">♪</text></g>
+      <g id="mNoten"></g>
+      <g id="mBlasen"></g>
     </svg>
-    <div class="einleitung" style="margin-top:14px"><div class="zettel"><p>Ein fahrender Sänger ist zu Besuch auf der Burg Cumberland und singt die Ballade der wunderschönen Prinzessin, die auf einer düsteren Burg eingesperrt ist und auf einen mutigen Ritter wartet, der sie befreit. <b>Was machst du?</b></p></div></div>
-    <div class="wahl">
-      <button class="knopf gross" id="losReiten">Prinzessin? So was wollte ich schon immer haben. Sofort Nash satteln und los!</button>
-      <button class="knopf zart" id="dableiben">Ich bleibe auf der kuscheligen Burg. Prinzessinnen sind total überbewertet.</button>
+    <div class="deckblatt" id="mEnde" hidden style="background:transparent;align-items:flex-end">
+      <div class="zettel" style="padding:12px 18px">
+        <button class="knopf" id="mWeiter">Weiter zu Kapitel 1</button>
+      </div>
     </div>
   </div>
 </section>
@@ -520,6 +532,11 @@ const HEIM_CARINA1 = "Da ist ja mein tapferes Pferd!";
 const HEIM_PRINZESSIN1 = "Tapfer? Sie zittert ja!";
 const HEIM_CARINA2 = "Darf ich bitten, Prinzessin?";
 const HEIM_PRINZESSIN2 = "Mein Ritter!";
+// Film: der Minnesänger auf Burg Cumberland (startet nach 2 Sekunden)
+const FILM1_LIED = ["♪ Hört, ihr Leut', ich sing euch ein Lied…", "♪ …von einer holden Maid…", "♪ …gefangen in tiefer Not…", "♪ …auf einer düsteren Burg, weit, weit fort…", "♪ …sie wartet auf einen mutigen Ritter! ♪"];
+const FILM1_DENKT = ["Eine traurige Prinzessin, wie in meinem Traum letzte Nacht!", "Ich muss sofort zu ihrer Rettung eilen!"];
+const FILM1_RUFT = "Nash, komm aus deinem Versteck, wir müssen los!";
+const FILM1_NASH = "Muss das sein?";
 // ================= ENDE ANPASSEN =================
 
 const NS = "http://www.w3.org/2000/svg";
@@ -1684,7 +1701,7 @@ $("tNash").innerHTML = '<g transform="translate(290,268) rotate(-6) scale(1.05)"
   '<path d="M88-108q4 3 8 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
   '<path d="M60-140q-4 8 0 11q4-3 0-11z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/><path d="M52-128q-3 6 0 8q3-2 0-8z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/></g>';
 
-// =============== Bild: der Minnesänger auf Burg Cumberland ===============
+// =============== Film: der Minnesänger auf Burg Cumberland ===============
 function figurZuhoerer(kleid, haar, x, y, s, hut) {
   // sitzende Zuhörer, Blick nach rechts
   return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
@@ -1695,10 +1712,9 @@ function figurZuhoerer(kleid, haar, x, y, s, hut) {
     (hut ? '<path d="M-16-106h30M-10-106q2-14 14-12q8 2 6 12" fill="' + hut + '"' + S + '/>' : '') +
     '<circle cx="6" cy="-100" r="1.6" fill="#22183a"/><path d="M5-93q3 2 6 0" stroke="#22183a" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>';
 }
-$("mLeute").innerHTML = figurZuhoerer("#5b8dd6", "#8b5a2b", 50, 236, 1, "") + figurZuhoerer("#8a5a9e", "#e8c35a", 105, 236, 1, "#3d6b4f") + figurZuhoerer("#c98d5a", "#3b3357", 160, 236, 1, "");
-$("mCarina").innerHTML = figurCarinaStehend("m");
 // Minnesänger mit Laute, Blick nach links (gespiegelt gezeichnet)
-$("mSaenger").innerHTML = '<g transform="translate(350,268) scale(-1,1)">' +
+function figurSaenger() {
+  return '<g transform="scale(-1,1)">' +
   '<rect x="-10" y="-62" width="9" height="58" rx="4" fill="#e8385f"' + S + '/><rect x="2" y="-62" width="9" height="58" rx="4" fill="#ffd54a"' + S + '/>' +
   '<path d="M-14-6h14v6h-16zM1-6h14l2 6H1z" fill="#5a3825"' + S + '/>' +
   '<path d="M-16-60Q-18-90-13-112Q0-118 13-112Q18-90 16-60Z" fill="#4f8a4f"' + S + '/><path d="M-16-66h32" stroke="#8b5a2b" stroke-width="5"/>' +
@@ -1710,6 +1726,80 @@ $("mSaenger").innerHTML = '<g transform="translate(350,268) scale(-1,1)">' +
   '<path d="M-8-74Q-12-96 6-98Q26-96 22-76Q16-58 6-58Q-6-58-8-74Z" fill="#c98d5a"' + S + '/><circle cx="7" cy="-80" r="5" fill="#5a3825"/>' +
   '<rect x="-14" y="-108" width="8" height="34" rx="4" fill="#4f8a4f"' + S + ' transform="rotate(-30,-10,-106)"/>' +
   '<rect x="10" y="-108" width="8" height="30" rx="4" fill="#4f8a4f"' + S + ' transform="rotate(-70,14,-106)"/></g>';
+}
+function denkHTML(p) {
+  return '<g id="' + p + '" opacity="0"><rect id="' + p + 'R" rx="22" height="44" fill="#fff" stroke="#22183a" stroke-width="2.5" stroke-dasharray="7 4"/>' +
+    '<circle id="' + p + 'K1" r="7" fill="#fff" stroke="#22183a" stroke-width="2.5"/><circle id="' + p + 'K2" r="4.5" fill="#fff" stroke="#22183a" stroke-width="2.5"/>' +
+    '<text id="' + p + 'T" font-family="Nunito,sans-serif" font-style="italic" font-weight="700" font-size="19" fill="#22183a"></text></g>';
+}
+const FILM1 = (() => {
+  const B = 440, CX = 640, SX = 960;
+  let t, laeuft, warte, blasen, naechste, nashX, blick;
+  $("mLeute").innerHTML = figurZuhoerer("#5b8dd6", "#8b5a2b", 340, B, 1.5, "") + figurZuhoerer("#8a5a9e", "#e8c35a", 440, B, 1.5, "#3d6b4f") + figurZuhoerer("#c98d5a", "#3b3357", 540, B, 1.5, "");
+  $("mCarina").innerHTML = figurCarinaStehend("m");
+  $("mSaenger").innerHTML = '<g id="mSaengerFig">' + figurSaenger() + '</g>';
+  $("mNash").innerHTML = '<g id="mNashFig">' + figurRitter("mn", false) +
+    '<circle cx="80" cy="-122" r="5.5" fill="#fff"' + S + '/><circle cx="82" cy="-121" r="2.3" fill="#22183a"/>' +
+    '<path d="M60-140q-4 8 0 11q4-3 0-11z" fill="#8fd3ff" stroke="#22183a" stroke-width="1.2"/></g>';
+  $("mBlasen").innerHTML = blaseHTML("mBS") + denkHTML("mDC") + blaseHTML("mBC") + blaseHTML("mBN");
+  const sag = (wer, text, dauer) => { blasen[wer] = {text, rest: dauer}; };
+  const SZENEN = [
+    [0.4, () => sag("s", FILM1_LIED[0], 2.4)],
+    [2.9, () => sag("s", FILM1_LIED[1], 2.4)],
+    [5.4, () => sag("s", FILM1_LIED[2], 2.4)],
+    [7.9, () => sag("s", FILM1_LIED[3], 2.6)],
+    [10.6, () => sag("s", FILM1_LIED[4], 2.6)],
+    [13.4, () => sag("d", FILM1_DENKT[0], 3.2)],
+    [16.8, () => sag("d", FILM1_DENKT[1], 2.8)],
+    [19.8, () => { blick = -1; sag("c", FILM1_RUFT, 3.4); }],
+    [23.4, () => sag("n", FILM1_NASH, 2.4)]
+  ];
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  function reset() {
+    t = 0; laeuft = false; warte = 2; naechste = 0; nashX = 60; blick = 1;
+    blasen = {s: {text: "", rest: 0}, d: {text: "", rest: 0}, c: {text: "", rest: 0}, n: {text: "", rest: 0}};
+    $("mNoten").innerHTML = ""; $("mEnde").hidden = true;
+    zeichne(0);
+  }
+  function tick(dt) {
+    if (!laeuft) { if (warte > 0) { warte -= dt; if (warte <= 0) laeuft = true; } zeichne(dt); return; }
+    t += dt;
+    while (naechste < SZENEN.length && t >= SZENEN[naechste][0]) SZENEN[naechste++][1]();
+    // Noten steigen, solange der Sänger singt
+    if (t < 13.2 && Math.floor(t * 2.5) !== Math.floor((t - dt) * 2.5)) effekt("mNoten", SX - 60 + Math.random() * 80, 250, Math.random() < 0.5 ? "♪" : "♫", "#ffd54a");
+    if (t > 26.2 && $("mEnde").hidden) { $("mEnde").hidden = false; $("mWeiter").focus(); }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    // Sänger wiegt sich beim Singen
+    const singt = laeuft && t < 13.2;
+    $("mSaenger").setAttribute("transform", "translate(" + SX + "," + B + ") scale(1.25) rotate(" + (singt ? Math.sin(t * 3) * 3 : 0).toFixed(1) + ")");
+    // Carina: hört zu, dann dreht sie sich zu Nash um
+    $("mCarina").setAttribute("transform", "translate(" + CX + "," + B + ") scale(" + (1.25 * blick) + ",1.25)");
+    // Nash kommt aus ihrem Versteck und zittert
+    nashX = -200 + 230 * ein(20.6, 22.6, t);   // kommt zögerlich von links ins Bild
+    $("mNash").setAttribute("transform", "translate(" + (nashX + Math.sin((t || 0) * 50) * 1.2).toFixed(1) + "," + B + ") scale(1.05)");
+    // Zuhörer wippen ein wenig
+    zeichneBlase("mBS", blasen.s, SX + 10, B - 190, dt, 560, 1190, SX - 60);
+    zeichneDenk("mDC", blasen.d, CX, B - 200, dt);
+    zeichneBlase("mBC", blasen.c, CX - 10, B - 200, dt, 10, 1190, CX - 120);
+    zeichneBlase("mBN", blasen.n, nashX + 90, B - 160, dt, 10, 1190, nashX + 160);
+  }
+  function zeichneDenk(p, b, kopfX, kopfY, dt) {
+    b.rest -= dt;
+    const an = b.rest > 0 && b.text;
+    $(p).setAttribute("opacity", an ? 1 : 0);
+    if (!an) return;
+    if ($(p + "T").textContent !== b.text) $(p + "T").textContent = b.text;
+    const breite = b.text.length * 10 + 34, bx = Math.min(1190 - breite, Math.max(10, kopfX - breite / 2)), by = kopfY - 70;
+    $(p + "R").setAttribute("x", bx); $(p + "R").setAttribute("y", by); $(p + "R").setAttribute("width", breite);
+    $(p + "T").setAttribute("x", bx + 17); $(p + "T").setAttribute("y", by + 29);
+    $(p + "K1").setAttribute("cx", kopfX + 6); $(p + "K1").setAttribute("cy", by + 58);
+    $(p + "K2").setAttribute("cx", kopfX + 2); $(p + "K2").setAttribute("cy", by + 72);
+  }
+  $("mWeiter").addEventListener("click", () => { if (amPC()) vollbild(true); zeige("weg"); });
+  return {reset, tick, taste() { return false; }};
+})();
 // =============== Bild auf dem Abenteuer-Knopf ===============
 $("aReiter").innerHTML = '<g transform="translate(230,248) scale(0.6)">' + figurRitter("a") + '</g>';
 $("aP1").setAttribute("transform", "rotate(25,-40,-56)"); $("aP3").setAttribute("transform", "rotate(25,30,-56)");
@@ -1723,7 +1813,7 @@ $("rSchwert").setAttribute("transform", "rotate(-30,6,-136)");
 
 // =============== Seiten und Hauptschleife ===============
 const TITEL = {weg: ["Auf dem Weg", 1], suche: ["Die düstere Burg", 2], kuss: ["Ein tiefer Schlaf", 3], flucht: ["Die Flucht", 4], heim: ["Der Heimweg", 5]};
-const SPIELE = {weg: WEG, suche: SUCHE, kuss: KUSS, flucht: S6, heim: HEIM};
+const SPIELE = {prinzessin: FILM1, weg: WEG, suche: SUCHE, kuss: KUSS, flucht: S6, heim: HEIM};
 const SPEICHER = "ritter-abenteuer-v1";
 let geschafft = {};
 try { geschafft = JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) {}
@@ -1741,11 +1831,10 @@ function zeige(name) {
     $("kopfUnter").textContent = "Ritter Carina und die Prinzessin · Kapitel " + TITEL[name][1] + " von 5";
     SPIELE[name].reset();
   }
+  if (name === "prinzessin") FILM1.reset();
   scrollTo({top: 0});
 }
 $("zurueck").addEventListener("click", () => zeige("reise"));
-$("losReiten").addEventListener("click", () => zeige("reise"));
-$("dableiben").addEventListener("click", () => zeige("menu"));
 $("zurPrinzessin").addEventListener("click", () => zeige("prinzessin"));
 $("zurListe").addEventListener("click", () => zeige("menu"));
 $("zuAbenteuern").addEventListener("click", () => zeige("menu"));
